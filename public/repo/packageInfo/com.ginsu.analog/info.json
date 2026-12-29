@@ -1,17 +1,14 @@
 {
   "id": "com.ginsu.analog",
   "name": "Analog",
-  "subtitle": "An analog clock on the lock screen",
-  "description": "If you prefer classy analog clocks and are bored of iOS's default digital clock, then Analog for you! Analog adds a fully customisable analog clock to the lock screen with the following features:\n\n - Clock face and clock hand theming (themers can design their own clock themes and put them up for download somewhere).\n\n- Customisable date complication.\n\n- A lock status indicator for devices with face id.\n\n- A digital time complication.\n\n- A wallpaper colour detection.\n\n- Supports translations.\n\n- And many more customisable options\n\nFor theme creators:\n\n- Custom clock faces:\nCustom clock faces should be **500x500px** '.png' files named 'Face.png'. You should make a folder with the name of your theme, then place your 'Face.png' inside. You can then place the folder you created in this directory `/Library/Application Support/Analog/Faces/`.\n\nCustom clock hands:\nThere is 4 main images needed to create a set of clock hands: `Center.png, Seconds.png, Hour.png, Minute.png`. The dimensions for the files are as follows:\n\n- Center.png = 25x25px\n- Seconds.png = 16x120px\n- Hour.png = 16x101px\n- Minute.Png = 16x120px\n\nSimilarly to custom clock faces, you need to create a folder with the name of your theme, then place those images inside the folder. After that, you can place the folder in the directory: `/Library/Application Support/Analog/Hands/`.",
+  "subtitle": "An analog clock on the Lock Screen",
+  "description": "An analog clock on the Lock Screen, for iOS 15 and later.\n\nFeatures:\n\n- Replaces the digital clock. Widgets and notifications move down to make room.\n- Keeps time on the Always-On display, without the second hand.\n- Choose from the Cool, Minimal and Roman faces, or add your own.\n- Tint the face, add a border or blur the wallpaper behind it.\n- Works with the depth effect, or keep the clock in front of the wallpaper.\n\nCompatibility:\n\n- iOS 15 and later.\n- Rootful and rootless jailbreaks.\n\nFor theme creators:\n\nThemes are folders of images in `/Library/Application Support/Analog/`, or `/var/jb/Library/Application Support/Analog/` on a rootless jailbreak.\n\nClock faces go in `Faces/<name>/`:\n\n- Face.png = 500x500px\n\nClock hands go in `Hands/<name>/`:\n\n- Center.png = 25x25px\n- Seconds.png = 16x120px\n- Hour.png = 16x101px\n- Minute.png = 16x120px",
   "icon": "https://noahlittle.net/repo/packageInfo/com.ginsu.analog/icon.png",
   "author": "Ginsu",
   "maintainer": "Ginsu",
   "screenshots": [
-    "IMG_0129 2.PNG",
-    "IMG_3399.PNG",
-    "IMG_3401.PNG",
-    "IMG_3402.PNG",
-    "IMG_3406.PNG"
+    "1_minimal.png",
+    "2_roman.png"
   ],
   "versions": {
     "1.1": {
@@ -40,6 +37,17 @@
       "changes": [
         "Support iOS 16. Reduce dependencies. Refactor.",
         ""
+      ]
+    },
+    "3.0.0": {
+      "date": "2026-12-29T10:54:30.000Z",
+      "changes": [
+        "Rewritten for iOS 15 and later, including iOS 17, 18, 26 and 27",
+        "Orion is no longer needed",
+        "Add a setting to keep the clock in front of the wallpaper",
+        "Fix the enable switch not working. Analog is now on by default",
+        "Other settings from version 2 are kept when upgrading",
+        "Drop iOS 14 support, iOS 15 or later is now required"
       ]
     }
   }

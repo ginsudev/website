@@ -16,39 +16,24 @@
           "text": "Click here to buy me a coffee :)"
         },
         {
-          "itemSize": "{160, 346}",
+          "itemSize": "{160, 348}",
           "class": "DepictionScreenshotsView",
           "itemCornerRadius": 6,
           "screenshots": [
             {
-              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.analog/screenshots/IMG_0129 2.PNG",
-              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.analog/screenshots/IMG_0129 2.PNG",
+              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.analog/screenshots/1_minimal.png",
+              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.analog/screenshots/1_minimal.png",
               "accessibilityText": "Screenshot"
             },
             {
-              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.analog/screenshots/IMG_3399.PNG",
-              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.analog/screenshots/IMG_3399.PNG",
-              "accessibilityText": "Screenshot"
-            },
-            {
-              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.analog/screenshots/IMG_3401.PNG",
-              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.analog/screenshots/IMG_3401.PNG",
-              "accessibilityText": "Screenshot"
-            },
-            {
-              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.analog/screenshots/IMG_3402.PNG",
-              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.analog/screenshots/IMG_3402.PNG",
-              "accessibilityText": "Screenshot"
-            },
-            {
-              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.analog/screenshots/IMG_3406.PNG",
-              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.analog/screenshots/IMG_3406.PNG",
+              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.analog/screenshots/2_roman.png",
+              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.analog/screenshots/2_roman.png",
               "accessibilityText": "Screenshot"
             }
           ]
         },
         {
-          "markdown": "If you prefer classy analog clocks and are bored of iOS's default digital clock, then Analog for you! Analog adds a fully customisable analog clock to the lock screen with the following features:\n\n - Clock face and clock hand theming (themers can design their own clock themes and put them up for download somewhere).\n\n- Customisable date complication.\n\n- A lock status indicator for devices with face id.\n\n- A digital time complication.\n\n- A wallpaper colour detection.\n\n- Supports translations.\n\n- And many more customisable options\n\nFor theme creators:\n\n- Custom clock faces:\nCustom clock faces should be **500x500px** '.png' files named 'Face.png'. You should make a folder with the name of your theme, then place your 'Face.png' inside. You can then place the folder you created in this directory `/Library/Application Support/Analog/Faces/`.\n\nCustom clock hands:\nThere is 4 main images needed to create a set of clock hands: `Center.png, Seconds.png, Hour.png, Minute.png`. The dimensions for the files are as follows:\n\n- Center.png = 25x25px\n- Seconds.png = 16x120px\n- Hour.png = 16x101px\n- Minute.Png = 16x120px\n\nSimilarly to custom clock faces, you need to create a folder with the name of your theme, then place those images inside the folder. After that, you can place the folder in the directory: `/Library/Application Support/Analog/Hands/`.",
+          "markdown": "An analog clock on the Lock Screen, for iOS 15 and later.\n\nFeatures:\n\n- Replaces the digital clock. Widgets and notifications move down to make room.\n- Keeps time on the Always-On display, without the second hand.\n- Choose from the Cool, Minimal and Roman faces, or add your own.\n- Tint the face, add a border or blur the wallpaper behind it.\n- Works with the depth effect, or keep the clock in front of the wallpaper.\n\nCompatibility:\n\n- iOS 15 and later.\n- Rootful and rootless jailbreaks.\n\nFor theme creators:\n\nThemes are folders of images in `/Library/Application Support/Analog/`, or `/var/jb/Library/Application Support/Analog/` on a rootless jailbreak.\n\nClock faces go in `Faces/<name>/`:\n\n- Face.png = 500x500px\n\nClock hands go in `Hands/<name>/`:\n\n- Center.png = 25x25px\n- Seconds.png = 16x120px\n- Hour.png = 16x101px\n- Minute.png = 16x120px",
           "class": "DepictionMarkdownView"
         },
         {
@@ -60,7 +45,7 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "2.0.2",
+          "text": "3.0.0",
           "title": "Version"
         },
         {
@@ -200,6 +185,56 @@
         {
           "useSpacing": true,
           "markdown": "",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 12
+        },
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "alignment": 0,
+              "useBoldText": true,
+              "title": "3.0.0",
+              "class": "DepictionSubheaderView"
+            },
+            {
+              "title": "29/12/2026",
+              "alignment": 2,
+              "class": "DepictionSubheaderView"
+            }
+          ]
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Rewritten for iOS 15 and later, including iOS 17, 18, 26 and 27",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Orion is no longer needed",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Add a setting to keep the clock in front of the wallpaper",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Fix the enable switch not working. Analog is now on by default",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Other settings from version 2 are kept when upgrading",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Drop iOS 14 support, iOS 15 or later is now required",
           "class": "DepictionMarkdownView"
         },
         {
