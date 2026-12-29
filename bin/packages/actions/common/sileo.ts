@@ -1,10 +1,25 @@
-import { writeFileSync } from 'fs'
+import { readFileSync, writeFileSync } from 'fs'
 import path from 'path'
 import type { PackageInfo } from './package.ts'
 import { BASE_URL, PACKAGES_DIR } from '../../constant.ts'
 
 interface CreateSileoDepictionOptions {
   packageInfo: PackageInfo
+}
+
+const SCREENSHOT_WIDTH = 160
+const DEFAULT_SCREENSHOT_HEIGHT = 346
+
+/** Fits the tallest screenshot, so phones with a home button aren't cropped. */
+function getScreenshotHeight(packageInfo: PackageInfo): number {
+  const heights = packageInfo.screenshots
+    .filter((screenshot) => screenshot.toLowerCase().endsWith('.png'))
+    .map((screenshot) => {
+      // A PNG stores its width and height at bytes 16 and 20.
+      const png = readFileSync(path.join(PACKAGES_DIR, packageInfo.id, 'screenshots', screenshot))
+      return Math.round((SCREENSHOT_WIDTH * png.readUInt32BE(20)) / png.readUInt32BE(16))
+    })
+  return heights.length ? Math.max(...heights) : DEFAULT_SCREENSHOT_HEIGHT
 }
 
 export function createSileoDepiction(options: CreateSileoDepictionOptions) {
@@ -15,6 +30,8 @@ export function createSileoDepiction(options: CreateSileoDepictionOptions) {
     url: `${BASE_URL}/repo/packageInfo/${options.packageInfo.id}/screenshots/${screenshot}`,
     accessibilityText: 'Screenshot'
   }))
+
+  const screenshotHeight = getScreenshotHeight(options.packageInfo)
 
   const latestVersion = Object.keys(options.packageInfo.versions).sort().pop()
 
@@ -36,7 +53,7 @@ export function createSileoDepiction(options: CreateSileoDepictionOptions) {
             text: 'Click here to buy me a coffee :)'
           },
           {
-            itemSize: '{160, 346}',
+            itemSize: `{${SCREENSHOT_WIDTH}, ${screenshotHeight}}`,
             class: 'DepictionScreenshotsView',
             itemCornerRadius: 6,
             screenshots

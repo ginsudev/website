@@ -16,29 +16,29 @@
           "text": "Click here to buy me a coffee :)"
         },
         {
-          "itemSize": "{160, 346}",
+          "itemSize": "{160, 285}",
           "class": "DepictionScreenshotsView",
           "itemCornerRadius": 6,
           "screenshots": [
             {
-              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.androbar/screenshots/IMG_3553.PNG",
-              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.androbar/screenshots/IMG_3553.PNG",
+              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.androbar/screenshots/1_home.png",
+              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.androbar/screenshots/1_home.png",
               "accessibilityText": "Screenshot"
             },
             {
-              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.androbar/screenshots/IMG_3558.PNG",
-              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.androbar/screenshots/IMG_3558.PNG",
+              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.androbar/screenshots/2_app.png",
+              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.androbar/screenshots/2_app.png",
               "accessibilityText": "Screenshot"
             },
             {
-              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.androbar/screenshots/IMG_3559.PNG",
-              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.androbar/screenshots/IMG_3559.PNG",
+              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.androbar/screenshots/3_theme.png",
+              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.androbar/screenshots/3_theme.png",
               "accessibilityText": "Screenshot"
             }
           ]
         },
         {
-          "markdown": "Bring a feature-packed version of the Android navigation bar to iOS.\\n\\nFeatures:\\n\\n- Home button, switch to previous app button, app switcher button.\\n- Quick actions to open your favourite apps and access your favourite iOS functions.\\n- Bring the curved screen effect from Android devices to iOS devices.\\n- Disable system swipe gestures.\\n- Long press on the bar to collapse it into a small window, which you can then tap to bring back the full-sized bar.\\n- And much more!\\n\\n Compatibility:\\n\\n- iOS 14.\\n- All notched iPhones & iPads.\\n- Devices with home buttons might experience some bugs, as I don't have a home button device of my own, although I've done my best to support them.",
+          "markdown": "Android's navigation bar for iOS 15 and later.\n\nFeatures:\n\n- Back, Home and app switcher buttons. Back works like it does on Android: it closes the keyboard, goes back a screen, returns to the app that opened this one, then goes Home.\n- Two quick action buttons for music controls, the flashlight, Spotlight, opening an app and more.\n- Pick a built-in theme or add your own, and set the bar's height and colours.\n- Apps, the Home Screen and the keyboard make room for the bar.\n- A Control Center toggle to show or hide the bar.\n- A blacklist to hide the bar in the apps you choose.\n\nCompatibility:\n\n- iOS 15 and later.\n- Rootful and rootless jailbreaks.",
           "class": "DepictionMarkdownView"
         },
         {
@@ -50,7 +50,7 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "3.2.1",
+          "text": "4.0.1",
           "title": "Version"
         },
         {
@@ -95,6 +95,61 @@
         {
           "useSpacing": true,
           "markdown": "Initial release",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 12
+        },
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "alignment": 0,
+              "useBoldText": true,
+              "title": "4.0.1",
+              "class": "DepictionSubheaderView"
+            },
+            {
+              "title": "29/12/2026",
+              "alignment": 2,
+              "class": "DepictionSubheaderView"
+            }
+          ]
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Rewritten for iOS 15 and later, with rootless support",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Remove Orion, AltList and libgscommon as dependencies",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Back button now works like it does on Android",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Apps, the Home Screen and the keyboard now make room for the bar",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Add a Control Center toggle to show or hide the bar",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Pick a built-in theme or add your own, with custom colours and bar height",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Settings from version 3 are reset when upgrading",
           "class": "DepictionMarkdownView"
         },
         {

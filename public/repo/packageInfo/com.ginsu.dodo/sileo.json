@@ -70,7 +70,7 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "5.0.3",
+          "text": "5.0.4",
           "title": "Version"
         },
         {
@@ -885,6 +885,31 @@
         {
           "useSpacing": true,
           "markdown": "Temporarily remove GSWeather as dependency",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 12
+        },
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "alignment": 0,
+              "useBoldText": true,
+              "title": "5.0.4",
+              "class": "DepictionSubheaderView"
+            },
+            {
+              "title": "29/12/2026",
+              "alignment": 2,
+              "class": "DepictionSubheaderView"
+            }
+          ]
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Drop iOS 14 support, iOS 15 or later is now required",
           "class": "DepictionMarkdownView"
         },
         {

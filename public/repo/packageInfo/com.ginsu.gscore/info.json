@@ -91,6 +91,13 @@
       "changes": [
         "Fix crash in settings app"
       ]
+    },
+    "2.0.5": {
+      "date": "2026-12-29T04:52:37.000Z",
+      "changes": [
+        "Drop iOS 14 support, iOS 15 or later is now required",
+        "Developers: tweaks using GSCore can now be built with newer Xcode versions"
+      ]
     }
   }
 }
