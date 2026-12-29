@@ -34,7 +34,7 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "2.0.2",
+          "text": "2.0.3",
           "title": "Version"
         },
         {
@@ -194,6 +194,31 @@
         {
           "useSpacing": true,
           "markdown": "Developers: preference bundles using Comet can now be built with newer Xcode versions",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 12
+        },
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "alignment": 0,
+              "useBoldText": true,
+              "title": "2.0.3",
+              "class": "DepictionSubheaderView"
+            },
+            {
+              "title": "30/12/2026",
+              "alignment": 2,
+              "class": "DepictionSubheaderView"
+            }
+          ]
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Fix the respring button crashing Settings when GSCore is also loaded",
           "class": "DepictionMarkdownView"
         },
         {

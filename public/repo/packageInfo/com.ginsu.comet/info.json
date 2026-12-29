@@ -40,6 +40,12 @@
         "Drop iOS 14 support, iOS 15 or later is now required",
         "Developers: preference bundles using Comet can now be built with newer Xcode versions"
       ]
+    },
+    "2.0.3": {
+      "date": "2026-12-29T22:26:22.000Z",
+      "changes": [
+        "Fix the respring button crashing Settings when GSCore is also loaded"
+      ]
     }
   }
 }
