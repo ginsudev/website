@@ -1,21 +1,31 @@
 {
   "id": "com.ginsu.docksearch",
   "name": "DockSearch",
-  "subtitle": "Adds a browser search bar to the dock!",
-  "description": "Adds a browser search bar to the dock!",
+  "subtitle": "A web search bar in the dock!",
+  "description": "A web search bar in the dock, for iOS 15 and later.\n\nFeatures:\n\n- Tap the bar and the dock moves up above the keyboard. Type a search, or a full web address to open it.\n- Shows your default browser's name and icon. Tap the icon to open it.\n- Search with Google, Baidu, Bing, Yahoo, DuckDuckGo or YouTube.\n- Put the bar above or below the dock's icons, with or without a background.\n\nCompatibility:\n\n- iOS 15 and later.\n- Rootful and rootless jailbreaks.\n- iPads aren't supported.\n- On iPhones with a Home button, the taller dock covers part of the sixth row of icons.",
   "icon": "https://noahlittle.net/repo/packageInfo/com.ginsu.docksearch/icon.png",
   "author": "Ginsu",
   "maintainer": "Ginsu",
   "screenshots": [
-    "IMG_3419.PNG",
-    "IMG_3423.PNG",
-    "IMG_3424.PNG"
+    "1_home.png",
+    "2_search.png",
+    "3_below-icons.png"
   ],
   "versions": {
     "2.1.3": {
       "date": "2025-07-12T06:36:17.896Z",
       "changes": [
         "Initial release"
+      ]
+    },
+    "3.0.0": {
+      "date": "2026-12-29T08:27:47.000Z",
+      "changes": [
+        "Rewritten for iOS 15 and later, with rootless support",
+        "The raised dock is now blurred, so the search bar is easy to read",
+        "Fix the background and position settings not working",
+        "Move the page dots closer to the dock",
+        "Settings from version 2 are kept when upgrading"
       ]
     }
   }
