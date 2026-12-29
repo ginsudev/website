@@ -26,8 +26,13 @@
               "accessibilityText": "Screenshot"
             },
             {
-              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.analog/screenshots/2_roman.png",
-              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.analog/screenshots/2_roman.png",
+              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.analog/screenshots/2_cool.png",
+              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.analog/screenshots/2_cool.png",
+              "accessibilityText": "Screenshot"
+            },
+            {
+              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.analog/screenshots/3_roman.png",
+              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.analog/screenshots/3_roman.png",
               "accessibilityText": "Screenshot"
             }
           ]
