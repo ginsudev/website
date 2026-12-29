@@ -34,7 +34,7 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "2.0.5",
+          "text": "2.0.6",
           "title": "Version"
         },
         {
@@ -444,6 +444,31 @@
         {
           "useSpacing": true,
           "markdown": "Developers: tweaks using GSCore can now be built with newer Xcode versions",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 12
+        },
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "alignment": 0,
+              "useBoldText": true,
+              "title": "2.0.6",
+              "class": "DepictionSubheaderView"
+            },
+            {
+              "title": "30/12/2026",
+              "alignment": 2,
+              "class": "DepictionSubheaderView"
+            }
+          ]
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Fix Settings crashing when opening AndroBar's Behaviour page",
           "class": "DepictionMarkdownView"
         },
         {
