@@ -203,6 +203,18 @@
       "changes": [
         "Drop iOS 14 support, iOS 15 or later is now required"
       ]
+    },
+    "5.0.5": {
+      "date": "2026-12-29T09:30:16.996Z",
+      "changes": [
+        "Fix the clock freezing on the Always-On display",
+        "Fix notifications being hidden or in the wrong place on iOS 18 and later",
+        "Fix the next and previous track buttons on iOS 27",
+        "Fix media that was already playing not showing up",
+        "Fix the artist name showing the song title",
+        "Fix the mute icon not updating on newer iOS versions",
+        "Make the app suggestion text easier to read"
+      ]
     }
   }
 }

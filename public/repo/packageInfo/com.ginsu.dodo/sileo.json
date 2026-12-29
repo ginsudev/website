@@ -70,7 +70,7 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "5.0.4",
+          "text": "5.0.5",
           "title": "Version"
         },
         {
@@ -910,6 +910,61 @@
         {
           "useSpacing": true,
           "markdown": "Drop iOS 14 support, iOS 15 or later is now required",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 12
+        },
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "alignment": 0,
+              "useBoldText": true,
+              "title": "5.0.5",
+              "class": "DepictionSubheaderView"
+            },
+            {
+              "title": "29/12/2026",
+              "alignment": 2,
+              "class": "DepictionSubheaderView"
+            }
+          ]
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Fix the clock freezing on the Always-On display",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Fix notifications being hidden or in the wrong place on iOS 18 and later",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Fix the next and previous track buttons on iOS 27",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Fix media that was already playing not showing up",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Fix the artist name showing the song title",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Fix the mute icon not updating on newer iOS versions",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Make the app suggestion text easier to read",
           "class": "DepictionMarkdownView"
         },
         {
