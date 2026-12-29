@@ -16,24 +16,29 @@
           "text": "Click here to buy me a coffee :)"
         },
         {
-          "itemSize": "{160, 346}",
+          "itemSize": "{160, 347}",
           "class": "DepictionScreenshotsView",
           "itemCornerRadius": 6,
           "screenshots": [
             {
-              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.killcontrol/screenshots/IMG_3574.PNG",
-              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.killcontrol/screenshots/IMG_3574.PNG",
+              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.killcontrol/screenshots/1_switcher.png",
+              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.killcontrol/screenshots/1_switcher.png",
               "accessibilityText": "Screenshot"
             },
             {
-              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.killcontrol/screenshots/IMG_3575.PNG",
-              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.killcontrol/screenshots/IMG_3575.PNG",
+              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.killcontrol/screenshots/2_alert.png",
+              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.killcontrol/screenshots/2_alert.png",
+              "accessibilityText": "Screenshot"
+            },
+            {
+              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.killcontrol/screenshots/3_settings.png",
+              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.killcontrol/screenshots/3_settings.png",
               "accessibilityText": "Screenshot"
             }
           ]
         },
         {
-          "markdown": "One swipe to kill all apps + more.\\n\\nFeatures:\\n- Swipe down to kill all apps.\\n- Kill apps after locking the device.\\n- Grace period in which apps wont get killed.\\n- Kill specified apps when another chosen app is opened.\\n- Open specified apps when another chosen app is opened.\\n- Blacklist apps from being closed.\\n- An option to not kill now playing apps.\\n- Optional confirmation prompt.",
+          "markdown": "Kill every app with one swipe, for iOS 15 and later.\n\nFeatures:\n\n- Swipe down on any card in the app switcher to kill all apps. KillControl can ask first.\n- Kill all apps, or only the ones you choose, when the device locks. You can limit it to the lock button, or add a grace period that unlocking cancels.\n- When you open one app, kill others or open them in the background.\n- Protect apps from being killed, in settings or by holding a card. The app that's playing can be protected too.\n- Protected apps have a badge in the app switcher, and swiping up on them can be blocked.\n\nCompatibility:\n\n- iOS 15 and later.\n- Rootful and rootless jailbreaks.",
           "class": "DepictionMarkdownView"
         },
         {
@@ -45,7 +50,7 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "1.2.2",
+          "text": "2.0.0",
           "title": "Version"
         },
         {
@@ -90,6 +95,61 @@
         {
           "useSpacing": true,
           "markdown": "Initial release",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 12
+        },
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "alignment": 0,
+              "useBoldText": true,
+              "title": "2.0.0",
+              "class": "DepictionSubheaderView"
+            },
+            {
+              "title": "29/12/2026",
+              "alignment": 2,
+              "class": "DepictionSubheaderView"
+            }
+          ]
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Rewritten for iOS 15 and later, including iOS 17, 18, 26 and 27, with rootless support",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Orion, AltList and libgscommon are no longer needed",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Protected apps have a badge in the app switcher",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Kill after lock works without a passcode",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Rules run whenever you switch to the app, not only when it starts",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Settings from version 1 are kept when upgrading",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Drop iOS 14 support, iOS 15 or later is now required",
           "class": "DepictionMarkdownView"
         },
         {
