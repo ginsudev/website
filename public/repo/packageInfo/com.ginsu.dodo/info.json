@@ -215,6 +215,12 @@
         "Fix the mute icon not updating on newer iOS versions",
         "Make the app suggestion text easier to read"
       ]
+    },
+    "5.0.6": {
+      "date": "2026-12-29T22:19:45.000Z",
+      "changes": [
+        "Fix a possible crash when checking the vibration status"
+      ]
     }
   }
 }

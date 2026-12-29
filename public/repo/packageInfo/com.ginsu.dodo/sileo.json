@@ -70,7 +70,7 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "5.0.5",
+          "text": "5.0.6",
           "title": "Version"
         },
         {
@@ -965,6 +965,31 @@
         {
           "useSpacing": true,
           "markdown": "Make the app suggestion text easier to read",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 12
+        },
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "alignment": 0,
+              "useBoldText": true,
+              "title": "5.0.6",
+              "class": "DepictionSubheaderView"
+            },
+            {
+              "title": "30/12/2026",
+              "alignment": 2,
+              "class": "DepictionSubheaderView"
+            }
+          ]
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Fix a possible crash when checking the vibration status",
           "class": "DepictionMarkdownView"
         },
         {
