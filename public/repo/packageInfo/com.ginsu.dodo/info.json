@@ -221,6 +221,12 @@
       "changes": [
         "Fix a possible crash when checking the vibration status"
       ]
+    },
+    "5.0.7": {
+      "date": "2026-12-29T23:08:50.000Z",
+      "changes": [
+        "Fix notifications not scrolling straight away on iOS 18 and later"
+      ]
     }
   }
 }
