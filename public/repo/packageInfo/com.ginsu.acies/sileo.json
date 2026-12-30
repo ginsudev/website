@@ -16,39 +16,29 @@
           "text": "Click here to buy me a coffee :)"
         },
         {
-          "itemSize": "{160, 346}",
+          "itemSize": "{160, 347}",
           "class": "DepictionScreenshotsView",
           "itemCornerRadius": 6,
           "screenshots": [
             {
-              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.acies/screenshots/IMG_2864.PNG",
-              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.acies/screenshots/IMG_2864.PNG",
+              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.acies/screenshots/1_player.png",
+              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.acies/screenshots/1_player.png",
               "accessibilityText": "Screenshot"
             },
             {
-              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.acies/screenshots/IMG_2865.PNG",
-              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.acies/screenshots/IMG_2865.PNG",
+              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.acies/screenshots/2_volume.png",
+              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.acies/screenshots/2_volume.png",
               "accessibilityText": "Screenshot"
             },
             {
-              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.acies/screenshots/IMG_2866.PNG",
-              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.acies/screenshots/IMG_2866.PNG",
-              "accessibilityText": "Screenshot"
-            },
-            {
-              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.acies/screenshots/IMG_2868.PNG",
-              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.acies/screenshots/IMG_2868.PNG",
-              "accessibilityText": "Screenshot"
-            },
-            {
-              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.acies/screenshots/IMG_2869.PNG",
-              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.acies/screenshots/IMG_2869.PNG",
+              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.acies/screenshots/3_transparent.png",
+              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.acies/screenshots/3_transparent.png",
               "accessibilityText": "Screenshot"
             }
           ]
         },
         {
-          "markdown": "A custom media player for the lock screen.",
+          "markdown": "A new media player for the Lock Screen, for iOS 15 and later.\n\nFeatures:\n\n- The background matches the artwork. Turn it off for a see-through player.\n- Open the playing app, change the volume and choose where the audio plays from the top bar, which can be hidden.\n- Change the listening mode of AirPods that support it.\n- Drag the progress bar, or double tap either side of the artwork to skip 10 seconds.\n\nCompatibility:\n\n- iOS 15 and later.\n- Rootful and rootless jailbreaks.",
           "class": "DepictionMarkdownView"
         },
         {
@@ -60,7 +50,7 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "1.0.3",
+          "text": "2.0.0",
           "title": "Version"
         },
         {
@@ -96,7 +86,7 @@
               "class": "DepictionSubheaderView"
             },
             {
-              "title": "12/07/2025",
+              "title": "7/12/2025",
               "alignment": 2,
               "class": "DepictionSubheaderView"
             }
@@ -105,6 +95,51 @@
         {
           "useSpacing": true,
           "markdown": "Initial release",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 12
+        },
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "alignment": 0,
+              "useBoldText": true,
+              "title": "2.0.0",
+              "class": "DepictionSubheaderView"
+            },
+            {
+              "title": "12/30/2026",
+              "alignment": 2,
+              "class": "DepictionSubheaderView"
+            }
+          ]
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Rewritten for iOS 15 and later, including iOS 17, 18, 26 and 27, with rootless support",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Takes the place of iOS's own player, so notifications stay below it",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "The full-screen artwork from iOS 16 and later is hidden",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Settings from version 1 are kept when upgrading",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "iOS 15 or later is now required",
           "class": "DepictionMarkdownView"
         },
         {

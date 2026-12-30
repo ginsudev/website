@@ -1,23 +1,31 @@
 {
   "id": "com.ginsu.acies",
   "name": "Acies",
-  "subtitle": "An awesome media player.",
-  "description": "A custom media player for the lock screen.",
+  "subtitle": "A new media player for your Lock Screen",
+  "description": "A new media player for the Lock Screen, for iOS 15 and later.\n\nFeatures:\n\n- The background matches the artwork. Turn it off for a see-through player.\n- Open the playing app, change the volume and choose where the audio plays from the top bar, which can be hidden.\n- Change the listening mode of AirPods that support it.\n- Drag the progress bar, or double tap either side of the artwork to skip 10 seconds.\n\nCompatibility:\n\n- iOS 15 and later.\n- Rootful and rootless jailbreaks.",
   "icon": "https://noahlittle.net/repo/packageInfo/com.ginsu.acies/icon.png",
   "author": "Ginsu",
   "maintainer": "Ginsu",
   "screenshots": [
-    "IMG_2864.PNG",
-    "IMG_2865.PNG",
-    "IMG_2866.PNG",
-    "IMG_2868.PNG",
-    "IMG_2869.PNG"
+    "1_player.png",
+    "2_volume.png",
+    "3_transparent.png"
   ],
   "versions": {
     "1.0.3": {
       "date": "2025-07-12T06:27:07.586Z",
       "changes": [
         "Initial release"
+      ]
+    },
+    "2.0.0": {
+      "date": "2026-12-30T07:11:31.000Z",
+      "changes": [
+        "Rewritten for iOS 15 and later, including iOS 17, 18, 26 and 27, with rootless support",
+        "Takes the place of iOS's own player, so notifications stay below it",
+        "The full-screen artwork from iOS 16 and later is hidden",
+        "Settings from version 1 are kept when upgrading",
+        "iOS 15 or later is now required"
       ]
     }
   }
