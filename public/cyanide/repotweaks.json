@@ -1,0 +1,17 @@
+{
+  "repoName": "Ginsu Tweaks",
+  "author": "Ginsu",
+  "tweaks": [
+    {
+      "id": "com.ginsu.killcontrol-lite",
+      "name": "KillControl Lite",
+      "description": "Drag down on any card in the app switcher to close every app. Cyanide and LiveContainer stay open. Apply it again after installing new apps. To remove it, uninstall it and respring.",
+      "version": "1.0.0",
+      "author": "Ginsu",
+      "symbol": "xmark.app",
+      "minIOS": "27.0",
+      "maxIOS": "27.x",
+      "scriptURL": "https://noahlittle.net/cyanide/tweaks/KillControlLite.js"
+    }
+  ]
+}
