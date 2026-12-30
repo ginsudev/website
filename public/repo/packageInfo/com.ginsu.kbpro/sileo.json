@@ -16,24 +16,29 @@
           "text": "Click here to buy me a coffee :)"
         },
         {
-          "itemSize": "{160, 346}",
+          "itemSize": "{160, 348}",
           "class": "DepictionScreenshotsView",
           "itemCornerRadius": 6,
           "screenshots": [
             {
-              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.kbpro/screenshots/screenshot1.jpg",
-              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.kbpro/screenshots/screenshot1.jpg",
+              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.kbpro/screenshots/1_keyboard.png",
+              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.kbpro/screenshots/1_keyboard.png",
               "accessibilityText": "Screenshot"
             },
             {
-              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.kbpro/screenshots/screenshot2.jpg",
-              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.kbpro/screenshots/screenshot2.jpg",
+              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.kbpro/screenshots/2_colours.png",
+              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.kbpro/screenshots/2_colours.png",
+              "accessibilityText": "Screenshot"
+            },
+            {
+              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.kbpro/screenshots/3_settings.png",
+              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.kbpro/screenshots/3_settings.png",
               "accessibilityText": "Screenshot"
             }
           ]
         },
         {
-          "markdown": "Select, copy & paste shortcuts on the keyboard.",
+          "markdown": "Select, Copy and Paste buttons in the keyboard's bottom bar, for iOS 15 and later.\n\nFeatures:\n\n- Tap Select to select all of the text. Tap it again to clear the selection.\n- Works in apps, web pages and Spotlight.\n- Choose the background, text and border colours, and the border's thickness.\n- Choose how strong the haptic feedback is, or turn it off.\n\nCompatibility:\n\n- iOS 15 and later.\n- Rootful and rootless jailbreaks.\n- Only iPhones without a Home button, as other devices don't have the bar below the keys.\n- The buttons are hidden in landscape.\n- From iOS 16, iOS may ask before pasting something copied in another app. To stop it asking, open the app's page in Settings and set Paste from Other Apps to Allow.",
           "class": "DepictionMarkdownView"
         },
         {
@@ -45,7 +50,7 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "2.1.1",
+          "text": "4.0.0",
           "title": "Version"
         },
         {
@@ -90,6 +95,46 @@
         {
           "useSpacing": true,
           "markdown": "Initial release",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 12
+        },
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "alignment": 0,
+              "useBoldText": true,
+              "title": "4.0.0",
+              "class": "DepictionSubheaderView"
+            },
+            {
+              "title": "30/12/2026",
+              "alignment": 2,
+              "class": "DepictionSubheaderView"
+            }
+          ]
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Rewritten for iOS 15 and later, with rootless support",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "New settings page",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Add Traditional Chinese button titles",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Your colours and border are kept when upgrading",
           "class": "DepictionMarkdownView"
         },
         {
