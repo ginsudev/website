@@ -70,7 +70,7 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "5.0.7",
+          "text": "5.0.8",
           "title": "Version"
         },
         {
@@ -1015,6 +1015,31 @@
         {
           "useSpacing": true,
           "markdown": "Fix notifications not scrolling straight away on iOS 18 and later",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 12
+        },
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "alignment": 0,
+              "useBoldText": true,
+              "title": "5.0.8",
+              "class": "DepictionSubheaderView"
+            },
+            {
+              "title": "30/12/2026",
+              "alignment": 2,
+              "class": "DepictionSubheaderView"
+            }
+          ]
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Fix no media player showing when the style is set to time only on iOS 16 and later",
           "class": "DepictionMarkdownView"
         },
         {

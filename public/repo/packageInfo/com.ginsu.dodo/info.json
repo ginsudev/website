@@ -227,6 +227,12 @@
       "changes": [
         "Fix notifications not scrolling straight away on iOS 18 and later"
       ]
+    },
+    "5.0.8": {
+      "date": "2026-12-30T09:00:05.000Z",
+      "changes": [
+        "Fix no media player showing when the style is set to time only on iOS 16 and later"
+      ]
     }
   }
 }
