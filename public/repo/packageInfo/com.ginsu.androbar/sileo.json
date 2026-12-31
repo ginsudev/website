@@ -38,7 +38,7 @@
           ]
         },
         {
-          "markdown": "Android's navigation bar for iOS 15 and later.\n\nFeatures:\n\n- Back, Home and app switcher buttons. Back works like it does on Android: it closes the keyboard, goes back a screen, returns to the app that opened this one, then goes Home.\n- Two quick action buttons for music controls, the flashlight, Spotlight, opening an app and more.\n- Pick a built-in theme or add your own, and set the bar's height and colours.\n- Apps, the Home Screen and the keyboard make room for the bar.\n- A Control Center toggle to show or hide the bar.\n- A blacklist to hide the bar in the apps you choose.\n\nCompatibility:\n\n- iOS 15 and later.\n- Rootful and rootless jailbreaks.",
+          "markdown": "Android's navigation bar for iOS 15 and later.\n\nFeatures:\n\n- Back, Home and app switcher buttons. Back works like it does on Android: it closes the keyboard, goes back a screen, returns to the app that opened this one, then goes Home.\n- Two more Back styles that return to the last app you used, including from the Home Screen. Hybrid goes back a step in the app first, and Last app switches straight away.\n- Two quick action buttons for music controls, the flashlight, Spotlight, opening an app and more.\n- Pick a built-in theme or add your own, and set the bar's height and colours.\n- Apps, the Home Screen and the keyboard make room for the bar.\n- A Control Center toggle to show or hide the bar.\n- A blacklist to hide the bar in the apps you choose.\n\nCompatibility:\n\n- iOS 15 and later.\n- Rootful and rootless jailbreaks.",
           "class": "DepictionMarkdownView"
         },
         {
