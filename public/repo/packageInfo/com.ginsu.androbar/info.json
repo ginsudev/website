@@ -29,6 +29,14 @@
         "Pick a built-in theme or add your own, with custom colours and bar height",
         "Settings from version 3 are reset when upgrading"
       ]
+    },
+    "4.1.0": {
+      "date": "2026-12-31T23:29:42.000Z",
+      "changes": [
+        "Add a Style setting for the Back button, under Behaviour",
+        "Hybrid style: goes back a step in the app, then to the last app you used. Also works from the Home Screen",
+        "Last app style: switches to the last app you used, without going back inside apps. Also works from the Home Screen"
+      ]
     }
   }
 }

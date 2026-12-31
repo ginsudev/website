@@ -50,7 +50,7 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "4.0.1",
+          "text": "4.1.0",
           "title": "Version"
         },
         {
@@ -150,6 +150,41 @@
         {
           "useSpacing": true,
           "markdown": "Settings from version 3 are reset when upgrading",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 12
+        },
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "alignment": 0,
+              "useBoldText": true,
+              "title": "4.1.0",
+              "class": "DepictionSubheaderView"
+            },
+            {
+              "title": "01/01/2027",
+              "alignment": 2,
+              "class": "DepictionSubheaderView"
+            }
+          ]
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Add a Style setting for the Back button, under Behaviour",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Hybrid style: goes back a step in the app, then to the last app you used. Also works from the Home Screen",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Last app style: switches to the last app you used, without going back inside apps. Also works from the Home Screen",
           "class": "DepictionMarkdownView"
         },
         {
