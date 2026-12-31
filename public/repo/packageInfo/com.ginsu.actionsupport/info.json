@@ -1,0 +1,18 @@
+{
+  "id": "com.ginsu.actionsupport",
+  "name": "ActionSupport",
+  "subtitle": "Lets tweaks add their own actions to the lock screen, Control Centre and the Action Button.",
+  "description": "A library that lets tweaks add their own actions to the lock screen, Control Centre and the Action Button. They're listed in Apple's own pickers, next to the built-in controls.\n\nIt does nothing by itself. Install it if a tweak needs it.\n\nRequires iOS 18 or later.",
+  "icon": "https://noahlittle.net/repo/packageInfo/com.ginsu.actionsupport/icon.png",
+  "author": "Ginsu",
+  "maintainer": "Ginsu",
+  "screenshots": [],
+  "versions": {
+    "1.0.0": {
+      "date": "2026-12-31T07:50:58.000Z",
+      "changes": [
+        "Initial release"
+      ]
+    }
+  }
+}
