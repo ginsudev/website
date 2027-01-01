@@ -34,7 +34,7 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "2.0.0",
+          "text": "2.0.0-1",
           "title": "Version"
         },
         {
@@ -184,6 +184,31 @@
         {
           "useSpacing": true,
           "markdown": "Developers: new GSWWeatherCenter API. This replaces the old one, so Dodo 5.0.2 and older can't be used with it.",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 12
+        },
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "alignment": 0,
+              "useBoldText": true,
+              "title": "2.0.0-1",
+              "class": "DepictionSubheaderView"
+            },
+            {
+              "title": "01/01/2027",
+              "alignment": 2,
+              "class": "DepictionSubheaderView"
+            }
+          ]
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Added a package icon",
           "class": "DepictionMarkdownView"
         },
         {

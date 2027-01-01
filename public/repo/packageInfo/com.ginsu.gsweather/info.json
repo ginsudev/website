@@ -37,6 +37,12 @@
         "iOS 15 or later is now required",
         "Developers: new GSWWeatherCenter API. This replaces the old one, so Dodo 5.0.2 and older can't be used with it."
       ]
+    },
+    "2.0.0-1": {
+      "date": "2027-01-01T05:28:43.000Z",
+      "changes": [
+        "Added a package icon"
+      ]
     }
   }
 }
