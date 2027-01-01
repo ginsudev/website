@@ -1,0 +1,17 @@
+{
+ "name": "Ginsu",
+ "description": "Ginsu's tweaks for jinsb.",
+ "packages": [
+  {
+   "id": "com.ginsu.killcontrol",
+   "name": "KillControl",
+   "version": "2.0.0",
+   "author": "Ginsu",
+   "description": "One swipe to kill all apps, and more.",
+   "section": "Tweaks",
+   "file": "packages/com.ginsu.killcontrol-2.0.0.json",
+   "sha256": "9bce816dbe0e3a3307b19e9f6b818da431b1142a42e84757457d0d81f14ed89b"
+  }
+ ],
+ "icon": "icon.png"
+}

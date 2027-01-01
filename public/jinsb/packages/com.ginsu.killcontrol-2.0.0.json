@@ -1,0 +1,144 @@
+{
+ "id": "com.ginsu.killcontrol",
+ "name": "KillControl",
+ "version": "2.0.0",
+ "author": "Ginsu",
+ "description": "One swipe to kill all apps, and more.",
+ "section": "Tweaks",
+ "prefs": [
+  {
+   "key": "swipeDownToKillAll",
+   "title": "Swipe down to kill all",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "askBeforeKilling",
+   "title": "Ask before killing",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "kind": "note",
+   "title": "Lists take bundle IDs, separated by commas."
+  },
+  {
+   "key": "whitelist",
+   "title": "Whitelisted apps",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "excludeMediaApps",
+   "title": "Protect the app that's playing",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "useWhiteListGesture",
+   "title": "Hold a card to whitelist",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "whiteListShortcut",
+   "title": "Hold with",
+   "kind": "choice",
+   "default": "One finger",
+   "options": [
+    "One finger",
+    "Two fingers"
+   ]
+  },
+  {
+   "key": "preventSwipe",
+   "title": "Block swiping up on protected apps",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "killAfterLock",
+   "title": "Kill after lock",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "killAfterForcedlLock",
+   "title": "Only after the lock button",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "hasGracePeriod",
+   "title": "Wait before killing",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "killLockGracePeriod",
+   "title": "Wait for",
+   "kind": "text",
+   "default": "10"
+  },
+  {
+   "key": "killLockGracePeriodTimeMeasurement",
+   "title": "Unit",
+   "kind": "choice",
+   "default": "Seconds",
+   "options": [
+    "Seconds",
+    "Minutes",
+    "Hours"
+   ]
+  },
+  {
+   "key": "onlyKillChosenWhenLocked",
+   "title": "Only kill chosen apps",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "onlyKillTheseWhenLocked",
+   "title": "Chosen apps",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "killOnAppLaunch",
+   "title": "Kill apps when one opens",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "whenThisAppOpensOne",
+   "title": "When this app opens",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "killTheseAppsOne",
+   "title": "Kill these apps",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "openOnAppLaunch",
+   "title": "Open apps when one opens",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "whenThisAppOpensTwo",
+   "title": "When this app opens",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "openTheseAppsTwo",
+   "title": "Open these apps",
+   "kind": "text",
+   "default": ""
+  }
+ ],
+ "script": "// KillControl for jinsb (iOS 27): a port of the native tweak in ../../../KillControl.\n//\n// Holding a card to whitelist it, and \"ask before killing\", need newClass() and callback(). jinsb has them only\n// where a script lives in SpringBoard (\"Stay without jinsb\"), so both are checked for before use.\n\nconst resident = typeof newClass === \"function\" && typeof callback === \"function\";\n\n// Closing jinsb could take its tweaks with it, so it's always left open.\nconst ALWAYS_OPEN = /jinsb/i;\n\nconst BADGE_PREFIX = \"killcontrol|\";\n\nlet enabled = true;\n\n// MARK: - Settings\n\nconst list = (key) => String(pref(key) || \"\").split(/[\\s,]+/).filter(Boolean);\nconst number = (key, fallback) => (Number.isFinite(parseFloat(pref(key))) ? parseFloat(pref(key)) : fallback);\n\n// MARK: - SpringBoard\n\nconst switcher = () => cls(\"SBMainSwitcherControllerCoordinator\").sharedInstanceIfExists();\nconst identifiersIn = (layout) => (layout.allItems() || []).map((item) => item.bundleIdentifier()).filter(Boolean);\n\nfunction haptic() {\n  const generator = cls(\"UIImpactFeedbackGenerator\").alloc().initWithStyle_(1);\n  generator.impactOccurred();\n}\n\n/// Why an app shouldn't be killed: \"nowPlaying\", \"whitelisted\" or null.\nfunction protection(identifier) {\n  if (pref(\"excludeMediaApps\")) {\n    const media = cls(\"SBMediaController\").sharedInstance();\n    const playing = media && media.nowPlayingApplication();\n    if (playing && playing.bundleIdentifier() === identifier && !media.isPaused()) return \"nowPlaying\";\n  }\n  return list(\"whitelist\").includes(identifier) ? \"whitelisted\" : null;\n}\n\n// MARK: - Killing\n\n/// Kills the apps in the switcher, except for protected ones. `only` limits it to those apps.\n/// `ignoresWhitelist` kills whitelisted apps too; an app that's playing is still left alone.\nfunction killApps({ only = null, ignoresWhitelist = false } = {}) {\n  const apps = switcher();\n  if (!apps) return;\n\n  for (const layout of apps.recentAppLayouts() || []) {\n    const identifiers = identifiersIn(layout);\n    if (only && !identifiers.some((identifier) => only.includes(identifier))) continue;\n\n    const isProtected = identifiers.some((identifier) => {\n      if (ALWAYS_OPEN.test(identifier)) return true;\n      const why = protection(identifier);\n      return why === \"nowPlaying\" || (why === \"whitelisted\" && !ignoresWhitelist);\n    });\n    if (!isProtected) apps._removeAppLayout_forReason_(layout, 0);\n  }\n}\n\n// MARK: - Swipe down to kill all\n\n// How far down to swipe. Swiping up to kill a single app goes from 0 to 1.\nconst THRESHOLD = -0.2;\n\nlet hasTriggered = false;\nlet presenter = null;\nlet kill = null;\nlet cancel = null;\n\nfunction killAll() {\n  haptic();\n  killApps();\n}\n\nfunction confirm() {\n  // Without a way to ask, nothing is killed.\n  if (!resident) return log(\"Can't ask before killing unless \\\"Stay without jinsb\\\" is on.\");\n\n  kill = kill || callback(() => killAll());\n  cancel = cancel || callback(() => {});\n\n  const alert = cls(\"UIAlertController\").alertControllerWithTitle_message_preferredStyle_(\n    \"KillControl\", \"Are you sure you want to kill all apps?\", 1);\n  alert.addAction_(cls(\"UIAlertAction\").actionWithTitle_style_handler_(\"Kill\", 2, kill));\n  alert.addAction_(cls(\"UIAlertAction\").actionWithTitle_style_handler_(\"Cancel\", 1, cancel));\n  presenter.presentViewController_animated_completion_(alert, true, null);\n}\n\nhook(\"SBFluidSwitcherViewController\",\n  \"scrollViewKillingProgressUpdated:translation:isDragging:decelerationTargetProgress:forContainer:\",\n  (self, orig, progress, translation, isDragging) => {\n    orig();\n    // This runs for every frame of a drag, so it leaves as early as it can.\n    if (!isDragging) {\n      hasTriggered = false;\n      return;\n    }\n    if (progress > THRESHOLD || hasTriggered || !pref(\"swipeDownToKillAll\")) return;\n    hasTriggered = true;\n    presenter = self;\n    // Outside the scroll callback, as it takes a moment.\n    after(0, () => (pref(\"askBeforeKilling\") ? confirm() : killAll()));\n  });\n\n// MARK: - Badges\n\nconst addressOf = (object) => (String(object).match(/0x[0-9a-f]+/) || [\"\"])[0];\nconst isBadge = (view) => String(view.accessibilityIdentifier() || \"\").startsWith(BADGE_PREFIX);\n\n/// Puts an icon after the name of each protected app. It changes nothing when the badges are already right,\n/// as adding a view makes the header lay out again.\nfunction layoutBadges(header) {\n  const subviews = header.subviews() || [];\n  const labelClass = cls(\"UILabel\");\n  const items = header.titleItems() || [];\n  const wanted = new Map();\n\n  if (enabled) {\n    for (const label of subviews.filter((view) => view.isKindOfClass_(labelClass))) {\n      const text = label.text();\n      const item = items.find((candidate) => candidate.titleText() === text);\n      const identifier = item && item.displayItem() && item.displayItem().bundleIdentifier();\n      const why = identifier && protection(identifier);\n      if (!why) continue;\n      const symbol = why === \"nowPlaying\" ? \"music.note\" : \"lock.fill\";\n      wanted.set(BADGE_PREFIX + symbol + \"|\" + addressOf(label), { label, symbol });\n    }\n  }\n\n  for (const badge of subviews.filter(isBadge)) {\n    const id = badge.accessibilityIdentifier();\n    if (wanted.has(id)) {\n      badge.setAlpha_(wanted.get(id).label.alpha());\n      wanted.delete(id);\n    } else {\n      badge.removeFromSuperview();\n    }\n  }\n\n  for (const [id, { label, symbol }] of wanted) addBadge(header, label, symbol, id);\n}\n\nfunction addBadge(header, label, symbol, id) {\n  const badge = cls(\"UIImageView\").alloc().init();\n  badge.setAccessibilityIdentifier_(id);\n  badge.setImage_(cls(\"UIImage\").systemImageNamed_(symbol));\n  badge.setContentMode_(1); // Aspect fit\n  badge.setTintColor_(cls(\"UIColor\").whiteColor());\n  badge.setAlpha_(label.alpha());\n  badge.setTranslatesAutoresizingMaskIntoConstraints_(false);\n  header.addSubview_(badge);\n  cls(\"NSLayoutConstraint\").activateConstraints_([\n    badge.leadingAnchor().constraintEqualToAnchor_constant_(label.trailingAnchor(), 6),\n    badge.centerYAnchor().constraintEqualToAnchor_(label.centerYAnchor()),\n    badge.heightAnchor().constraintEqualToAnchor_multiplier_(label.heightAnchor(), 0.8),\n    badge.widthAnchor().constraintEqualToAnchor_(badge.heightAnchor()),\n  ]);\n}\n\nfunction refreshBadges() {\n  for (const header of views(\"SBFluidSwitcherItemContainerHeaderView\")) layoutBadges(header);\n}\n\nhook(\"SBFluidSwitcherItemContainerHeaderView\", \"layoutSubviews\", (self, orig) => {\n  orig();\n  layoutBadges(self);\n});\n\n/// The name fades out as its card moves behind another.\nhook(\"SBFluidSwitcherItemContainerHeaderView\", \"_updateTitleAlpha\", (self, orig) => {\n  orig();\n  const subviews = self.subviews() || [];\n  const badges = subviews.filter(isBadge);\n  if (!badges.length) return;\n  for (const badge of badges) {\n    const address = String(badge.accessibilityIdentifier()).split(\"|\").pop();\n    const label = subviews.find((view) => addressOf(view) === address);\n    if (label) badge.setAlpha_(label.alpha());\n  }\n});\n\nfor (const selector of [\"_mediaRemoteNowPlayingApplicationIsPlayingDidChange:\", \"_setNowPlayingApplication:\"]) {\n  hook(\"SBMediaController\", selector, (self, orig) => {\n    orig();\n    after(0, refreshBadges);\n  });\n}\n\n// MARK: - Holding a card to whitelist its app\n\nconst GESTURE_CLASS = \"KillControlJinsbHold\";\nlet holdTarget = null;\n\nfunction toggleWhitelisted(identifier) {\n  // Its badge is for the music, so a change to the whitelist wouldn't show.\n  if (protection(identifier) === \"nowPlaying\") return;\n  const whitelist = new Set(list(\"whitelist\"));\n  whitelist.has(identifier) ? whitelist.delete(identifier) : whitelist.add(identifier);\n  setPref(\"whitelist\", [...whitelist].sort().join(\", \"));\n  haptic();\n  refreshBadges();\n}\n\nif (resident) {\n  // Returning nothing from canBePreventedByGestureRecognizer: is \"no\". The card's own recognisers begin as soon\n  // as it's touched, which would otherwise stop this one.\n  newClass(GESTURE_CLASS, \"UILongPressGestureRecognizer\", {\n    \"canBePreventedByGestureRecognizer:\": [\"B@:@\", () => false],\n  });\n  holdTarget = newClass(\"KillControlJinsbTarget\", \"NSObject\", {\n    \"held:\": [\"v@:@\", (self, orig, gesture) => {\n      if (!enabled || !pref(\"useWhiteListGesture\") || gesture.state() !== 1) return;\n      const card = gesture.view();\n      const layout = card && card.appLayout();\n      const identifier = layout && identifiersIn(layout)[0];\n      if (identifier) toggleWhitelisted(identifier);\n    }],\n  }).alloc().init();\n\n  hook(\"SBFluidSwitcherItemContainer\", \"_addPageView\", (self, orig) => {\n    orig();\n    addHoldGesture(self);\n  });\n}\n\nconst holdGesturesOn = (card) => (card.gestureRecognizers() || [])\n  .filter((gesture) => gesture.isKindOfClass_(cls(GESTURE_CLASS)));\n\nfunction addHoldGesture(card) {\n  if (!enabled || !pref(\"useWhiteListGesture\")) return;\n  const touches = pref(\"whiteListShortcut\") === \"Two fingers\" ? 2 : 1;\n  let gesture = holdGesturesOn(card)[0];\n  if (!gesture) {\n    gesture = cls(GESTURE_CLASS).alloc().initWithTarget_action_(holdTarget, \"held:\");\n    gesture.setMinimumPressDuration_(1);\n    card.addGestureRecognizer_(gesture);\n  }\n  gesture.setNumberOfTouchesRequired_(touches);\n}\n\nfunction refreshGestures() {\n  if (!resident) return;\n  for (const card of views(\"SBFluidSwitcherItemContainer\")) {\n    if (enabled && pref(\"useWhiteListGesture\")) addHoldGesture(card);\n    else holdGesturesOn(card).forEach((gesture) => card.removeGestureRecognizer_(gesture));\n  }\n}\n\n// MARK: - Blocking swipes on protected apps\n\nhook(\"SBFluidSwitcherItemContainer\", \"_scrollViewShouldPanGestureTryToBegin:\", (self, orig) => {\n  if (pref(\"preventSwipe\")) {\n    const layout = self.appLayout();\n    if (layout && identifiersIn(layout).some(protection)) return false;\n  }\n  return orig();\n});\n\n// MARK: - Kill after lock\n\nlet isLocked = false;\nlet lastLockButtonPress = 0;\nlet stopLockTimer = null;\n\nfunction cancelLockTimer() {\n  if (stopLockTimer) stopLockTimer();\n  stopLockTimer = null;\n}\n\nfunction lockStateDidChange(locked) {\n  if (locked === isLocked) return;\n  isLocked = locked;\n  cancelLockTimer();\n\n  if (!locked || !pref(\"killAfterLock\")) return;\n  if (pref(\"killAfterForcedlLock\") && Date.now() - lastLockButtonPress > 2000) return;\n\n  const unit = { Seconds: 1, Minutes: 60, Hours: 3600 }[pref(\"killLockGracePeriodTimeMeasurement\")] || 1;\n  const grace = pref(\"hasGracePeriod\") ? number(\"killLockGracePeriod\", 10) * unit : 0;\n  const deadline = Date.now() + grace * 1000;\n  // iOS puts back the card of the app that was on screen as it closes, so a second pass removes that.\n  let remainingPasses = 2;\n\n  // Checks the time of day, as a timer stops while the device sleeps. If it's asleep, this waits for it to wake.\n  const pass = () => {\n    if (Date.now() < deadline) return;\n    const chosen = pref(\"onlyKillChosenWhenLocked\") ? list(\"onlyKillTheseWhenLocked\") : null;\n    killApps({ only: chosen, ignoresWhitelist: chosen !== null });\n    if (--remainingPasses === 0) cancelLockTimer();\n  };\n  stopLockTimer = every(2, pass);\n  // The first pass shouldn't wait for the timer.\n  after(0.05, () => { if (isLocked && remainingPasses === 2) pass(); });\n}\n\nhook(\"SBLockScreenManager\", \"_setUILocked:\", (self, orig, locked) => {\n  orig();\n  lockStateDidChange(!!locked);\n});\n\nhook(\"SBLockHardwareButtonActions\", \"performSinglePressAction\", (self, orig) => {\n  // Before the original, as that's what locks the device.\n  lastLockButtonPress = Date.now();\n  orig();\n});\n\n// MARK: - Rules for opening an app\n\nlet frontApplication = null;\n\n/// Opens an app without showing it, and adds it to the switcher.\nfunction openInBackground(identifier) {\n  const springBoard = cls(\"UIApplication\").sharedApplication();\n  const apps = switcher();\n  if (!apps) return;\n\n  springBoard.launchApplicationWithIdentifier_suspended_(identifier, true);\n\n  // iOS only adds a card for apps that have been on screen.\n  const layouts = apps.recentAppLayouts() || [];\n  if (layouts.some((layout) => identifiersIn(layout).includes(identifier))) return;\n  const item = cls(\"SBDisplayItem\")\n    .applicationDisplayItemWithBundleIdentifier_sceneIdentifier_(identifier, `sceneID:${identifier}-default`);\n  if (!item) return;\n  apps.addAppLayoutForDisplayItem_windowScene_completion_(item, springBoard.embeddedDisplayWindowScene(), null);\n\n  // New cards go first, but that's where the app on screen should be.\n  if (layouts.length) apps._addAppLayoutToFront_(layouts[0]);\n}\n\nhook(\"SpringBoard\", \"frontDisplayDidChange:\", (self, orig, display) => {\n  orig();\n  const identifier = display && display.isKindOfClass_(cls(\"SBApplication\")) ? display.bundleIdentifier() : null;\n  if (identifier === frontApplication) return;\n  frontApplication = identifier;\n  if (!identifier) return;\n\n  // Leaves out the app that just opened, in case it's in its own list.\n  const others = (key) => list(key).filter((other) => other !== identifier);\n  after(0, () => {\n    if (pref(\"killOnAppLaunch\") && pref(\"whenThisAppOpensOne\") === identifier) {\n      const targets = others(\"killTheseAppsOne\");\n      if (targets.length) killApps({ only: targets });\n    }\n    if (pref(\"openOnAppLaunch\") && pref(\"whenThisAppOpensTwo\") === identifier) {\n      others(\"openTheseAppsTwo\").forEach(openInBackground);\n    }\n  });\n});\n\n// MARK: - Changes\n\nonPrefs(() => {\n  refreshBadges();\n  refreshGestures();\n});\n\nonSwitch((on) => {\n  enabled = on;\n  if (!on) cancelLockTimer();\n  refreshBadges();\n  refreshGestures();\n});\n\nrefreshBadges();\nrefreshGestures();\n"
+}
