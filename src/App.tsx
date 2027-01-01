@@ -4,6 +4,7 @@ import RepoPage from './Features/Repo/RepoPage'
 import SubatomicPage from './Features/Subatomic/SubatomicPage'
 import PackageDepictionPage from './Features/Packages/PackageDepictionPage'
 import VersionsPage from './Features/Packages/VersionsPage'
+import PrivacyPolicyPage from './Features/Privacy/PrivacyPolicyPage'
 import NotFoundPage from './Features/NotFound/NotFoundPage'
 import ScrollToTop from './Components/ScrollToTop'
 
@@ -17,6 +18,7 @@ function App() {
         <Route path='/subatomic' element={<SubatomicPage />} />
         <Route path='/depiction/:id' element={<PackageDepictionPage />} />
         <Route path='/versions/:id' element={<VersionsPage />} />
+        <Route path='/privacy' element={<PrivacyPolicyPage />} />
         <Route path='*' element={<NotFoundPage />} />
       </Routes>
     </HashRouter>

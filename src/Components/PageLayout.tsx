@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
-import NavigationBar from './NavigationBar'
+import Footer from './Footer'
 import MaxWidthWrapper from './MaxWidthWrapper'
+import NavigationBar from './NavigationBar'
 
 interface PageLayoutProps {
   title: string
@@ -14,7 +15,10 @@ export default function PageLayout({ title, backTo, backLabel, children }: PageL
     <>
       <NavigationBar title={title} backTo={backTo} backLabel={backLabel} />
       <MaxWidthWrapper>
-        <div className='ios-page-stack'>{children}</div>
+        <div className='ios-page-stack'>
+          {children}
+          <Footer />
+        </div>
       </MaxWidthWrapper>
     </>
   )

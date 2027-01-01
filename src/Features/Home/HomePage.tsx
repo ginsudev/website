@@ -1,9 +1,13 @@
+import ClassicButton from '../../Components/ClassicButton'
 import List from '../../Components/List'
 import PageIntroduction from '../../Components/PageIntroduction'
 import PageLayout from '../../Components/PageLayout'
+import RecentlyUpdatedCarousel from '../../Components/RecentlyUpdatedCarousel'
+import SectionContent from '../../Components/SectionContent'
 import SectionHeader from '../../Components/SectionHeader'
 import SocialsList from '../../Components/SocialsList'
 import { useDocumentTitle } from '../../Hooks/useDocumentTitle'
+import { DISCORD_INVITE_URL } from '../../constant'
 
 const projects = [
   {
@@ -29,9 +33,30 @@ export default function HomePage() {
     <PageLayout title="Noah's Website">
       <PageIntroduction
         title="Welcome to Noah's Website"
-        subtitle='Browse apps and open source projects.'
+        subtitle='iOS apps, tweaks, and open source projects.'
         leadingImage='/repo/CydiaIcon.png'
       />
+
+      <section className='ios-section-group'>
+        <SectionHeader>About</SectionHeader>
+        <SectionContent>
+          <div className='ios-markdown'>
+            <p>
+              Hi, I&apos;m <strong>Noah</strong> (also known as <strong>Ginsu</strong>). I build native iOS apps,
+              open-source developer tools, and jailbreak tweaks.
+            </p>
+            <p>
+              Here you can explore my App Store apps, open source projects, and view my APT repository with full
+              depictions, screenshots, and release histories for over two dozen packages.
+            </p>
+          </div>
+        </SectionContent>
+      </section>
+
+      <section className='ios-section-group'>
+        <SectionHeader>Recently Updated</SectionHeader>
+        <RecentlyUpdatedCarousel limit={6} />
+      </section>
 
       <section className='ios-section-group'>
         <SectionHeader>Projects</SectionHeader>
@@ -50,7 +75,20 @@ export default function HomePage() {
 
       <section className='ios-section-group'>
         <SectionHeader>Socials</SectionHeader>
-        <SocialsList items={['x', 'github']} />
+        <SocialsList items={['x', 'discord', 'github']} />
+      </section>
+
+      <section className='ios-section-group'>
+        <SectionHeader>Contact</SectionHeader>
+        <SectionContent>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'flex-start' }}>
+            <div>
+              Have a question, bug report, or feedback about my apps or packages? Join the Discord server to get in
+              touch.
+            </div>
+            <ClassicButton title='Join Discord' href={DISCORD_INVITE_URL} variant='primary' />
+          </div>
+        </SectionContent>
       </section>
     </PageLayout>
   )

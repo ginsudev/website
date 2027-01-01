@@ -54,3 +54,10 @@ export function getNewestVersion(versions: PackageInfo['versions']): string | un
   if (keys.length === 0) return undefined
   return keys.sort((a, b) => compareVersions(b, a))[0]
 }
+
+export function getLatestReleaseDate(versions: PackageInfo['versions']): number {
+  const newest = getNewestVersion(versions)
+  if (!newest) return 0
+  const timestamp = Date.parse(versions[newest]?.date ?? '')
+  return Number.isNaN(timestamp) ? 0 : timestamp
+}
