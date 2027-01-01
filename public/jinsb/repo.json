@@ -5,12 +5,12 @@
   {
    "id": "com.ginsu.killcontrol",
    "name": "KillControl",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Ginsu",
    "description": "One swipe to kill all apps, and more.",
    "section": "Tweaks",
-   "file": "packages/com.ginsu.killcontrol-2.0.0.json",
-   "sha256": "9bce816dbe0e3a3307b19e9f6b818da431b1142a42e84757457d0d81f14ed89b"
+   "file": "packages/com.ginsu.killcontrol-2.1.0.json",
+   "sha256": "01759545d22a568ef056d494ff88444f3b0e1d26e75d64fb7420ee75fc9fc2be"
   }
  ],
  "icon": "icon.png"
