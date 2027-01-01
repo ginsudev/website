@@ -11,8 +11,15 @@ import { DISCORD_INVITE_URL } from '../../constant'
 
 const projects = [
   {
+    id: 'gushi',
+    title: 'Gushi: Read Chinese Books',
+    subtitle: 'Learn Mandarin Chinese through graded stories (HSK 1–9)',
+    leadingImage: '/AppIconGushi.png',
+    to: '/gushi'
+  },
+  {
     id: 'subatomic',
-    title: 'Subatomic',
+    title: 'Subatomic: Navidrome Client',
     subtitle: 'iOS client for self-hosted music servers',
     leadingImage: '/AppIconSubsonic.png',
     to: '/subatomic'

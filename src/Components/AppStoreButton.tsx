@@ -1,15 +1,16 @@
 interface AppStoreButtonProps {
   href: string
+  label?: string
 }
 
-export default function AppStoreButton({ href }: AppStoreButtonProps) {
+export default function AppStoreButton({ href, label = 'Download on the App Store' }: AppStoreButtonProps) {
   return (
     <a
       href={href}
       target='_blank'
       rel='noopener noreferrer'
       className='ios-appstore-btn'
-      aria-label='Download Subatomic on the App Store'
+      aria-label={label}
     >
       <svg
         width='22'

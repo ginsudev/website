@@ -946,13 +946,23 @@ body {
 
 .ios-subatomic-hero-cta {
   padding: 0 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.ios-subatomic-hero-cta .ios-button {
+  height: 46px;
+  border-radius: 9px;
 }
 
 .ios-appstore-btn {
   display: inline-flex;
   align-items: center;
+  height: 46px;
   gap: 10px;
-  padding: 8px 16px 8px 14px;
+  padding: 0 16px 0 14px;
   border-radius: 9px;
   border: 1px solid #4a4a4a;
   background: linear-gradient(to bottom, #2c2c2e 0%, #0a0a0a 52%, #000000 100%);

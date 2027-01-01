@@ -32,13 +32,13 @@ Connect and switch seamlessly between **Navidrome**, **Subsonic** (and compatibl
 `
 
 export default function SubatomicPage() {
-  useDocumentTitle("Subatomic — Noah's Website")
+  useDocumentTitle("Subatomic: Navidrome Client — Noah's Website")
 
   return (
     <PageLayout title='Subatomic' backTo='/' backLabel='Home'>
       <div className='ios-subatomic-hero'>
         <PageIntroduction
-          title='Subatomic'
+          title='Subatomic: Navidrome Client'
           subtitle='Native iOS client for self-hosted music servers.'
           leadingImage='/AppIconSubsonic.png'
         />

@@ -8,8 +8,9 @@ export default function Footer() {
     <footer className='ios-footer'>
       <nav className='ios-footer-links' aria-label='Footer navigation'>
         <Link to='/'>Home</Link>
-        <Link to='/repo'>APT Repo</Link>
+        <Link to='/gushi'>Gushi</Link>
         <Link to='/subatomic'>Subatomic</Link>
+        <Link to='/repo'>APT Repo</Link>
         <Link to='/privacy'>Privacy Policy</Link>
         <a href={DISCORD_INVITE_URL} target='_blank' rel='noopener noreferrer'>
           Discord
