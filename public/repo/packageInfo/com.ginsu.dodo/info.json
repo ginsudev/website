@@ -233,6 +233,13 @@
       "changes": [
         "Fix no media player showing when the style is set to time only on iOS 16 and later"
       ]
+    },
+    "5.0.9": {
+      "date": "2027-01-01T05:23:01.000Z",
+      "changes": [
+        "Bring back the weather on the Lock Screen",
+        "Weather now comes from Apple's Weather framework through GSWeather 2.0.0, with no third-party weather service"
+      ]
     }
   }
 }

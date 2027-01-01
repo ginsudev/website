@@ -70,7 +70,7 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "5.0.8",
+          "text": "5.0.9",
           "title": "Version"
         },
         {
@@ -1040,6 +1040,36 @@
         {
           "useSpacing": true,
           "markdown": "Fix no media player showing when the style is set to time only on iOS 16 and later",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 12
+        },
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "alignment": 0,
+              "useBoldText": true,
+              "title": "5.0.9",
+              "class": "DepictionSubheaderView"
+            },
+            {
+              "title": "01/01/2027",
+              "alignment": 2,
+              "class": "DepictionSubheaderView"
+            }
+          ]
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Bring back the weather on the Lock Screen",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Weather now comes from Apple's Weather framework through GSWeather 2.0.0, with no third-party weather service",
           "class": "DepictionMarkdownView"
         },
         {
