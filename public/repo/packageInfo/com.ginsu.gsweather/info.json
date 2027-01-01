@@ -1,8 +1,8 @@
 {
   "id": "com.ginsu.gsweather",
   "name": "GSWeather ",
-  "subtitle": "A Weather fetching framework",
-  "description": "An efficient weather fecthing library written in Swift + Combine.",
+  "subtitle": "The weather forecast, shared between my tweaks",
+  "description": "The weather forecast from Apple's Weather framework, shared between my tweaks.\n\nIt does nothing by itself. Install it if a tweak needs it.\n\nRequires iOS 15 or later.",
   "icon": "https://noahlittle.net/repo/packageInfo/com.ginsu.gsweather/icon.png",
   "author": "Ginsu",
   "maintainer": "Ginsu",
@@ -28,6 +28,14 @@
       "changes": [
         "taurine crash fix",
         ""
+      ]
+    },
+    "2.0.0": {
+      "date": "2027-01-01T04:46:13.000Z",
+      "changes": [
+        "Rewritten to use Apple's Weather framework. No third-party weather service or API key.",
+        "iOS 15 or later is now required",
+        "Developers: new GSWWeatherCenter API. This replaces the old one, so Dodo 5.0.2 and older can't be used with it."
       ]
     }
   }

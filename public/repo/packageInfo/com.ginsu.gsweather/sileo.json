@@ -22,7 +22,7 @@
           "screenshots": []
         },
         {
-          "markdown": "An efficient weather fecthing library written in Swift + Combine.",
+          "markdown": "The weather forecast from Apple's Weather framework, shared between my tweaks.\n\nIt does nothing by itself. Install it if a tweak needs it.\n\nRequires iOS 15 or later.",
           "class": "DepictionMarkdownView"
         },
         {
@@ -34,7 +34,7 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "1.1.1",
+          "text": "2.0.0",
           "title": "Version"
         },
         {
@@ -149,6 +149,41 @@
         {
           "useSpacing": true,
           "markdown": "",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 12
+        },
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "alignment": 0,
+              "useBoldText": true,
+              "title": "2.0.0",
+              "class": "DepictionSubheaderView"
+            },
+            {
+              "title": "01/01/2027",
+              "alignment": 2,
+              "class": "DepictionSubheaderView"
+            }
+          ]
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Rewritten to use Apple's Weather framework. No third-party weather service or API key.",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "iOS 15 or later is now required",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Developers: new GSWWeatherCenter API. This replaces the old one, so Dodo 5.0.2 and older can't be used with it.",
           "class": "DepictionMarkdownView"
         },
         {
