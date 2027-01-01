@@ -65,7 +65,7 @@
         },
         {
           "class": "DepictionTableButtonView",
-          "action": "https://noahlittle.net/#/depiction/com.ginsu.docksearch",
+          "action": "https://noahlittle.net/depiction/com.ginsu.docksearch",
           "title": "View web depiction"
         }
       ],

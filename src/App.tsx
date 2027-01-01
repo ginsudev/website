@@ -1,4 +1,5 @@
-import { Routes, Route, HashRouter } from 'react-router'
+import { useEffect } from 'react'
+import { Routes, Route, BrowserRouter, useNavigate } from 'react-router'
 import HomePage from './Features/Home/HomePage'
 import RepoPage from './Features/Repo/RepoPage'
 import SubatomicPage from './Features/Subatomic/SubatomicPage'
@@ -9,9 +10,23 @@ import PrivacyPolicyPage from './Features/Privacy/PrivacyPolicyPage'
 import NotFoundPage from './Features/NotFound/NotFoundPage'
 import ScrollToTop from './Components/ScrollToTop'
 
+function LegacyHashRedirect() {
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    const hash = window.location.hash
+    if (hash.startsWith('#/')) {
+      navigate(hash.slice(1), { replace: true })
+    }
+  }, [navigate])
+
+  return null
+}
+
 function App() {
   return (
-    <HashRouter>
+    <BrowserRouter>
+      <LegacyHashRedirect />
       <ScrollToTop />
       <Routes>
         <Route index element={<HomePage />} />
@@ -23,7 +38,7 @@ function App() {
         <Route path='/privacy' element={<PrivacyPolicyPage />} />
         <Route path='*' element={<NotFoundPage />} />
       </Routes>
-    </HashRouter>
+    </BrowserRouter>
   )
 }
 

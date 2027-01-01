@@ -6,9 +6,10 @@
   "homepage": "https://noahlittle.net",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && npm run packages",
+    "build": "tsc -b && vite build && node bin/sitemap.mjs && npm run packages",
     "lint": "eslint .",
     "preview": "vite preview",
+    "deploy": "cf deploy ./dist",
     "packages": "bash bin/packages.sh",
     "packages:menu": "node -r ts-node/register bin/packages/index.ts && npm run packages"
   },
@@ -26,6 +27,7 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
+    "cf": "^1.4.0",
     "debian-control": "^1.0.0",
     "eslint": "^9.39.4",
     "eslint-plugin-react-hooks": "^7.0.1",
