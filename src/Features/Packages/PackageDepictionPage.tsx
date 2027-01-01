@@ -1,161 +1,133 @@
-import React, { useState, useEffect } from 'react'
 import { useParams } from 'react-router'
-import ReactMarkdown from 'react-markdown'
-import ImageCarousel from '../../Components/ImageCarousel'
-import SocialsList from '../../Components/SocialsList'
-import PageIntroduction from '../../Components/PageIntroduction'
-import SectionContent from '../../Components/SectionContent'
 import ChangelogEntry from '../../Components/ChangelogEntry'
-import { apply } from '../../Utils/functional'
-import type { PackageInfo } from '../../Model/packageInfo'
 import ClassicButton from '../../Components/ClassicButton'
-
-const sectionTitleStyles: React.CSSProperties = {
-  fontSize: '1.5rem',
-  fontWeight: 'bold',
-  color: '#333'
-}
-
-const loadingStyles: React.CSSProperties = {
-  textAlign: 'center',
-  fontSize: '1.1rem',
-  color: '#666'
-}
-
-const errorStyles: React.CSSProperties = {
-  textAlign: 'center',
-  fontSize: '1.1rem',
-  color: '#8B0000',
-  background: 'linear-gradient(to bottom, #ffebee, #ffcdd2)',
-  borderRadius: '12px',
-  border: '1px solid #e57373'
-}
+import ImageCarousel from '../../Components/ImageCarousel'
+import List, { type ListItem } from '../../Components/List'
+import MarkdownContent from '../../Components/MarkdownContent'
+import PageIntroduction from '../../Components/PageIntroduction'
+import PageLayout from '../../Components/PageLayout'
+import SectionContent from '../../Components/SectionContent'
+import SectionHeader from '../../Components/SectionHeader'
+import SocialsList from '../../Components/SocialsList'
+import { useDocumentTitle } from '../../Hooks/useDocumentTitle'
+import { usePackageInfo } from '../../Hooks/usePackageInfo'
+import { getNewestVersion } from '../../Utils/version'
 
 export default function PackageDepictionPage() {
   const { id } = useParams<{ id: string }>()
-  const [packageInfo, setPackageInfo] = useState<PackageInfo | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const { packageInfo, loading, error } = usePackageInfo(id)
 
-  useEffect(() => {
-    const fetchPackageInfo = async () => {
-      if (!id) {
-        setError('Package ID not found')
-        setLoading(false)
-        return
-      }
-
-      try {
-        const response = await fetch(`/repo/packageInfo/${id}/info.json`)
-        if (!response.ok) throw new Error('Package not found')
-        const data = await response.json()
-        setPackageInfo(data)
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load package info')
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchPackageInfo()
-  }, [id])
+  useDocumentTitle(packageInfo ? `${packageInfo.name} — APT Repo` : 'Package — APT Repo')
 
   if (loading) {
     return (
-      <SectionContent>
-        <div style={loadingStyles}>Loading package information...</div>
-      </SectionContent>
+      <PageLayout title='Package' backTo='/repo' backLabel='APT Repo'>
+        <SectionContent>
+          <div className='ios-status-loading'>Loading package information...</div>
+        </SectionContent>
+      </PageLayout>
     )
   }
 
-  if (error) {
+  if (error || !packageInfo) {
     return (
-      <SectionContent>
-        <div style={errorStyles}>Error: {error}</div>
-      </SectionContent>
+      <PageLayout title='Not Found' backTo='/repo' backLabel='APT Repo'>
+        <SectionContent>
+          <div className='ios-status-error'>
+            <div>{error ?? 'Package not found'}</div>
+            <ClassicButton title='Back to APT Repo' to='/repo' variant='primary' />
+          </div>
+        </SectionContent>
+      </PageLayout>
     )
   }
 
-  if (!packageInfo) {
-    return (
-      <SectionContent>
-        <div style={errorStyles}>Package not found</div>
-      </SectionContent>
-    )
-  }
+  const versionKeys = Object.keys(packageInfo.versions)
+  const newestVersion = getNewestVersion(packageInfo.versions)
+
+  const infoRows: ListItem[] = [
+    ...(newestVersion
+      ? [{ id: 'version', title: 'Version', rightText: newestVersion }]
+      : []),
+    ...(packageInfo.author
+      ? [{ id: 'author', title: 'Author', rightText: packageInfo.author }]
+      : []),
+    ...(packageInfo.maintainer && packageInfo.maintainer !== packageInfo.author
+      ? [{ id: 'maintainer', title: 'Maintainer', rightText: packageInfo.maintainer }]
+      : []),
+    {
+      id: 'add-repo',
+      title: 'Add to Package Manager',
+      subtitle: 'Cydia, Sileo, or Zebra',
+      showArrow: true,
+      to: '/repo'
+    }
+  ]
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-      <PageIntroduction title={packageInfo.name} leadingImage={packageInfo.icon} />
-      <SocialsList items={['x', 'discord', 'github']} />
+    <PageLayout title={packageInfo.name} backTo='/repo' backLabel='APT Repo'>
+      <PageIntroduction
+        title={packageInfo.name}
+        subtitle={packageInfo.subtitle}
+        leadingImage={packageInfo.icon}
+      />
 
       {/* Description Section */}
-      <div style={sectionTitleStyles}>Description</div>
-      <SectionContent>
-        <ReactMarkdown
-          components={{
-            p: ({ children }) => <p style={{ margin: '0.5rem 0' }}>{children}</p>,
-            h1: ({ children }) => <h1 style={{ margin: '1rem 0 0.5rem 0', fontSize: '1.5rem' }}>{children}</h1>,
-            h2: ({ children }) => <h2 style={{ margin: '1rem 0 0.5rem 0', fontSize: '1.3rem' }}>{children}</h2>,
-            h3: ({ children }) => <h3 style={{ margin: '1rem 0 0.5rem 0', fontSize: '1.1rem' }}>{children}</h3>,
-            ul: ({ children }) => <ul style={{ margin: '0.5rem 0', paddingLeft: '1.5rem' }}>{children}</ul>,
-            ol: ({ children }) => <ol style={{ margin: '0.5rem 0', paddingLeft: '1.5rem' }}>{children}</ol>,
-            li: ({ children }) => <li style={{ margin: '0.25rem 0' }}>{children}</li>,
-            code: ({ children }) => (
-              <code style={{ backgroundColor: '#f0f0f0', padding: '0.2rem 0.4rem', borderRadius: '3px', fontSize: '0.9rem' }}>{children}</code>
-            ),
-            pre: ({ children }) => (
-              <pre style={{ backgroundColor: '#f0f0f0', padding: '1rem', borderRadius: '6px', overflowX: 'auto', fontSize: '0.9rem' }}>
-                {children}
-              </pre>
-            ),
-            blockquote: ({ children }) => (
-              <blockquote style={{ borderLeft: '4px solid #ddd', paddingLeft: '1rem', margin: '1rem 0', fontStyle: 'italic' }}>{children}</blockquote>
-            ),
-            a: ({ children, href }) => (
-              <a
-                href={href}
-                style={{ color: '#007bff', textDecoration: 'none' }}
-                onMouseEnter={(e) => (e.currentTarget.style.textDecoration = 'underline')}
-                onMouseLeave={(e) => (e.currentTarget.style.textDecoration = 'none')}
-              >
-                {children}
-              </a>
-            )
-          }}
-        >
-          {packageInfo.description.replace(/\\n/g, '\n')}
-        </ReactMarkdown>
-      </SectionContent>
+      <section className='ios-section-group'>
+        <SectionHeader>Description</SectionHeader>
+        <SectionContent>
+          <MarkdownContent content={packageInfo.description} />
+        </SectionContent>
+      </section>
 
       {/* Screenshots Section */}
-      {packageInfo.screenshots && packageInfo.screenshots.length > 0 && (
-        <>
-          <div style={sectionTitleStyles}>Screenshots</div>
+      {packageInfo.screenshots.length > 0 && (
+        <section className='ios-section-group'>
+          <SectionHeader>Screenshots</SectionHeader>
           <SectionContent>
             <ImageCarousel
-              images={packageInfo.screenshots.map((s) => `/repo/packageInfo/${id}/screenshots/${s}`)}
+              images={packageInfo.screenshots.map((s) => `/repo/packageInfo/${packageInfo.id}/screenshots/${s}`)}
               alt={`${packageInfo.name} screenshot`}
             />
           </SectionContent>
-        </>
+        </section>
       )}
 
       {/* Changelog Section */}
-      <div style={sectionTitleStyles}>What's new</div>
-      {apply(newestVersion(packageInfo.versions), (version) => {
-        return (
+      {newestVersion && (
+        <section className='ios-section-group'>
+          <SectionHeader>What&apos;s New</SectionHeader>
           <SectionContent>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <ChangelogEntry version={version} date={packageInfo.versions[version].date} changes={packageInfo.versions[version].changes} />
-              <div style={{ height: '1px', background: '#ddd', margin: '0.5rem 0' }} />
-              <ClassicButton title='View all versions' onClick={() => (window.location.href = `#/versions/${id}`)} />
-            </div>
+            <ChangelogEntry
+              version={newestVersion}
+              date={packageInfo.versions[newestVersion].date}
+              changes={packageInfo.versions[newestVersion].changes}
+            />
+            {versionKeys.length > 1 && (
+              <>
+                <div className='ios-divider' />
+                <ClassicButton
+                  title={`View All ${versionKeys.length} Versions`}
+                  to={`/versions/${packageInfo.id}`}
+                  fullWidth
+                />
+              </>
+            )}
           </SectionContent>
-        )
-      })}
-    </div>
+        </section>
+      )}
+
+      {/* Package Metadata */}
+      <section className='ios-section-group'>
+        <SectionHeader>Information</SectionHeader>
+        <List items={infoRows} createRow={(row) => row} />
+      </section>
+
+      {/* Socials */}
+      <section className='ios-section-group'>
+        <SectionHeader>Socials</SectionHeader>
+        <SocialsList items={['x', 'discord', 'github']} />
+      </section>
+    </PageLayout>
   )
 }
-
-const newestVersion = (versions: PackageInfo['versions']) => Object.keys(versions).sort((a, b) => (a > b ? -1 : 1))[0]

@@ -1,7 +1,10 @@
 import List from '../../Components/List'
 import PageIntroduction from '../../Components/PageIntroduction'
-import PackageList from '../Packages/PackageList'
+import PageLayout from '../../Components/PageLayout'
+import SectionHeader from '../../Components/SectionHeader'
 import SocialsList from '../../Components/SocialsList'
+import { useDocumentTitle } from '../../Hooks/useDocumentTitle'
+import PackageList from '../Packages/PackageList'
 
 const repoUrl = 'https://noahlittle.net/repo'
 
@@ -30,27 +33,36 @@ const repoClients = [
 ]
 
 export default function RepoPage() {
+  useDocumentTitle("APT Repo — Noah's Website")
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-      <PageIntroduction title='APT Repo' subtitle='A repo for my apps.' leadingImage='/repo/CydiaIcon.png' />
+    <PageLayout title='APT Repo' backTo='/' backLabel='Home'>
+      <PageIntroduction title='APT Repo' subtitle='A repo for my apps and tweaks.' leadingImage='/repo/CydiaIcon.png' />
 
-      <List
-        items={repoClients}
-        createRow={(client) => ({
-          id: client.id,
-          title: client.title,
-          subtitle: client.subtitle,
-          leadingImage: client.leadingImage,
-          showArrow: true
-        })}
-        onItemClick={(client) => {
-          window.location.href = client.href
-        }}
-      />
+      <section className='ios-section-group'>
+        <SectionHeader>Add Source</SectionHeader>
+        <List
+          items={repoClients}
+          createRow={(client) => ({
+            id: client.id,
+            title: client.title,
+            subtitle: client.subtitle,
+            leadingImage: client.leadingImage,
+            showArrow: true,
+            href: client.href
+          })}
+        />
+      </section>
 
-      <SocialsList items={['x', 'discord', 'github']} />
+      <section className='ios-section-group'>
+        <SectionHeader>Socials</SectionHeader>
+        <SocialsList items={['x', 'discord', 'github']} />
+      </section>
 
-      <PackageList />
-    </div>
+      <section className='ios-section-group'>
+        <SectionHeader>Packages</SectionHeader>
+        <PackageList />
+      </section>
+    </PageLayout>
   )
 }

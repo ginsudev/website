@@ -1,13 +1,16 @@
-import React from 'react'
+import { Link } from 'react-router'
 import GlossyImage from './GlossyImage'
 
-interface ListItem {
+export interface ListItem {
   id: string
   title: string
   subtitle?: string
   rightText?: string
   showArrow?: boolean
   leadingImage?: string
+  to?: string
+  href?: string
+  external?: boolean
 }
 
 interface ListProps<T> {
@@ -16,108 +19,83 @@ interface ListProps<T> {
   onItemClick?: (item: T) => void
 }
 
-export default function List<T>({ items, createRow, onItemClick }: ListProps<T>) {
-  const listStyle: React.CSSProperties = {
-    backgroundColor: 'transparent',
-    borderRadius: '10px',
-    overflow: 'hidden',
-    marginBottom: '20px',
-    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.1)'
-  }
-
-  const itemStyle: React.CSSProperties = {
-    backgroundColor: 'white',
-    padding: '12px 16px',
-    borderBottom: '1px solid #e0e0e0',
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    cursor: 'pointer',
-    transition: 'background-color 0.2s'
-  }
-
-  const lastItemStyle: React.CSSProperties = {
-    ...itemStyle,
-    borderBottom: 'none'
-  }
-
-  const leftContentStyle: React.CSSProperties = {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '12px'
-  }
-
-  const leadingImageStyle: React.CSSProperties = {
-    width: '32px',
-    height: '32px',
-    borderRadius: '6px',
-    objectFit: 'cover',
-    flexShrink: 0
-  }
-
-  const titleStyle: React.CSSProperties = {
-    fontSize: '16px',
-    fontWeight: '400',
-    color: '#000',
-    margin: 0
-  }
-
-  const subtitleStyle: React.CSSProperties = {
-    fontSize: '14px',
-    color: '#666',
-    margin: '2px 0 0 0'
-  }
-
-  const rightContentStyle: React.CSSProperties = {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '8px',
-    color: '#666',
-    fontSize: '14px'
-  }
-
-  const arrowStyle: React.CSSProperties = {
-    color: '#c7c7cc',
-    fontSize: '18px'
-  }
-
-  const handleItemClick = (item: T) => {
-    if (onItemClick) {
-      onItemClick(item)
-    }
-  }
-
-  const handleItemHover = (e: React.MouseEvent<HTMLDivElement>) => {
-    ;(e.currentTarget as HTMLDivElement).style.backgroundColor = '#f0f0f0'
-  }
-
-  const handleItemLeave = (e: React.MouseEvent<HTMLDivElement>) => {
-    ;(e.currentTarget as HTMLDivElement).style.backgroundColor = 'white'
-  }
-
+function Chevron() {
   return (
-    <div style={listStyle}>
-      {items.map((item, index) => {
+    <span className='ios-list-chevron' aria-hidden='true'>
+      <svg width='8' height='13' viewBox='0 0 8 13' fill='none'>
+        <path
+          d='M1.5 1.5L6.5 6.5L1.5 11.5'
+          stroke='currentColor'
+          strokeWidth='2'
+          strokeLinecap='round'
+          strokeLinejoin='round'
+        />
+      </svg>
+    </span>
+  )
+}
+
+export default function List<T>({ items, createRow, onItemClick }: ListProps<T>) {
+  return (
+    <div className='ios-list'>
+      {items.map((item) => {
         const row = createRow(item)
-        return (
-          <div
-            key={row.id}
-            style={index === items.length - 1 ? lastItemStyle : itemStyle}
-            onClick={() => handleItemClick(item)}
-            onMouseEnter={handleItemHover}
-            onMouseLeave={handleItemLeave}
-          >
-            <div style={leftContentStyle}>
-              {row.leadingImage && <GlossyImage src={row.leadingImage} alt={row.title} style={leadingImageStyle} />}
-              <div>
-                <div style={titleStyle}>{row.title}</div>
-                {row.subtitle && <div style={subtitleStyle}>{row.subtitle}</div>}
+        const content = (
+          <>
+            <div className='ios-list-left'>
+              {row.leadingImage && <GlossyImage src={row.leadingImage} alt={row.title} size={34} borderRadius='7px' />}
+              <div className='ios-list-text'>
+                <div className='ios-list-title'>{row.title}</div>
+                {row.subtitle && <div className='ios-list-subtitle'>{row.subtitle}</div>}
               </div>
             </div>
-            <div style={rightContentStyle}>
-              {row.rightText && <span>{row.rightText}</span>}
-              {row.showArrow && <span style={arrowStyle}>›</span>}
-            </div>
+            {(row.rightText || row.showArrow) && (
+              <div className='ios-list-right'>
+                {row.rightText && <span>{row.rightText}</span>}
+                {row.showArrow && <Chevron />}
+              </div>
+            )}
+          </>
+        )
+
+        if (row.to) {
+          return (
+            <Link key={row.id} to={row.to} className='ios-list-row ios-list-row--interactive'>
+              {content}
+            </Link>
+          )
+        }
+
+        if (row.href) {
+          return (
+            <a
+              key={row.id}
+              href={row.href}
+              className='ios-list-row ios-list-row--interactive'
+              target={row.external ? '_blank' : undefined}
+              rel={row.external ? 'noopener noreferrer' : undefined}
+            >
+              {content}
+            </a>
+          )
+        }
+
+        if (onItemClick) {
+          return (
+            <button
+              key={row.id}
+              type='button'
+              className='ios-list-row ios-list-row--interactive'
+              onClick={() => onItemClick(item)}
+            >
+              {content}
+            </button>
+          )
+        }
+
+        return (
+          <div key={row.id} className='ios-list-row'>
+            {content}
           </div>
         )
       })}

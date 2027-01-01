@@ -4,35 +4,36 @@ interface ChangelogEntryProps {
   changes: string[]
 }
 
-const versionStyles: React.CSSProperties = {
-  fontSize: '1.1rem',
-  fontWeight: 'bold',
-  margin: '0 0 0.5rem 0'
-}
-
-const dateStyles: React.CSSProperties = {
-  fontSize: '0.9rem',
-  color: '#666',
-  margin: '0 0 0.75rem 0'
-}
-
-const changesStyles: React.CSSProperties = {
-  margin: 0,
-  paddingLeft: '1.2rem'
+function formatReleaseDate(dateString: string): string | null {
+  if (!dateString) return null
+  const parsed = new Date(dateString)
+  if (Number.isNaN(parsed.getTime())) return null
+  return parsed.toLocaleDateString(undefined, {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  })
 }
 
 export default function ChangelogEntry({ version, date, changes }: ChangelogEntryProps) {
+  const formattedDate = formatReleaseDate(date)
+  const nonEmptyChanges = changes.map((c) => c.trim()).filter((c) => c.length > 0)
+
   return (
-    <>
-      <div style={versionStyles}>Version {version}</div>
-      <div style={dateStyles}>{new Date(date).toLocaleDateString()}</div>
-      <ul style={changesStyles}>
-        {changes
-          .filter((change) => change.trim().length > 0)
-          .map((change, index) => (
-            <li key={index}>{change}</li>
+    <div className='ios-changelog-entry'>
+      <div className='ios-changelog-header'>
+        <span className='ios-changelog-version'>Version {version}</span>
+        {formattedDate && <span className='ios-changelog-date'>{formattedDate}</span>}
+      </div>
+      {nonEmptyChanges.length > 0 ? (
+        <ul className='ios-changelog-list'>
+          {nonEmptyChanges.map((change, index) => (
+            <li key={`${version}-${index}`}>{change}</li>
           ))}
-      </ul>
-    </>
+        </ul>
+      ) : (
+        <p className='ios-changelog-empty'>No changelog notes provided for this version.</p>
+      )}
+    </div>
   )
 }

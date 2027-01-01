@@ -3,22 +3,18 @@ import List from './List'
 
 export default function SocialsList({ items }: { items: SocialItemType[] }) {
   return (
-    <>
-      <List
-        items={items.map((item) => listItems[item])}
-        createRow={(item) => ({
-          id: item.url,
-          title: item.title,
-          subtitle: item.subtitle,
-          leadingImage: item.iconUrl,
-          showArrow: true,
-          url: item.url
-        })}
-        onItemClick={(item) => {
-          window.open(item.url, '_blank')
-        }}
-      />
-    </>
+    <List
+      items={items.map((item) => listItems[item])}
+      createRow={(item) => ({
+        id: item.url,
+        title: item.title,
+        subtitle: item.subtitle,
+        leadingImage: item.iconUrl,
+        showArrow: true,
+        href: item.url,
+        external: true
+      })}
+    />
   )
 }
 

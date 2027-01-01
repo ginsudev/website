@@ -1,62 +1,50 @@
-import React from 'react';
+import React, { useState } from 'react'
+
+const FALLBACK_ICON = '/repo/CydiaIcon.png'
 
 interface GlossyImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
-  src: string;
-  alt: string;
-  width?: string | number;
-  height?: string | number;
-  borderRadius?: string;
+  src: string
+  alt: string
+  size?: number
+  borderRadius?: string
+  fallbackSrc?: string
 }
 
-export default function GlossyImage({ 
-  src, 
-  alt, 
-  width = '60px', 
-  height = '60px', 
-  borderRadius = '12px',
+export default function GlossyImage({
+  src,
+  alt,
+  size = 56,
+  borderRadius = '22%',
+  fallbackSrc = FALLBACK_ICON,
   style,
-  ...props 
+  className,
+  ...props
 }: GlossyImageProps) {
-  const containerStyle: React.CSSProperties = {
-    position: 'relative',
-    display: 'inline-block',
-    width: width,
-    height: height,
-    borderRadius: borderRadius,
-    overflow: 'hidden',
-    boxShadow: '0 2px 8px rgba(0, 0, 0, 0.25)',
-    ...style,
-  };
-
-  const imageStyle: React.CSSProperties = {
-    width: '100%',
-    height: '100%',
-    objectFit: 'cover',
-    display: 'block',
-  };
-
-  // White circle positioned with bottom at center, clipped by container
-  const glossCircleStyle: React.CSSProperties = {
-    position: 'absolute',
-    width: '120%',
-    height: '120%',
-    backgroundColor: 'rgba(255, 255, 255, 0.3)',
-    borderRadius: '50%',
-    top: '-60%',
-    left: '50%',
-    transform: 'translateX(-50%)',
-    pointerEvents: 'none',
-  };
+  const [failedSrc, setFailedSrc] = useState<string | null>(null)
+  const resolvedSrc = !src || failedSrc === src ? fallbackSrc : src
 
   return (
-    <div style={containerStyle}>
-      <img 
-        src={src} 
-        alt={alt} 
-        style={imageStyle}
+    <div
+      className={className ? `ios-glossy-icon ${className}` : 'ios-glossy-icon'}
+      style={{
+        width: `${size}px`,
+        height: `${size}px`,
+        borderRadius,
+        ...style
+      }}
+    >
+      <img
+        src={resolvedSrc}
+        alt={alt}
+        loading='lazy'
+        onError={() => {
+          if (resolvedSrc !== fallbackSrc) {
+            setFailedSrc(src)
+          }
+        }}
         {...props}
       />
-      <div style={glossCircleStyle} />
+      <div className='ios-glossy-icon-sheen' aria-hidden='true' />
     </div>
-  );
+  )
 }

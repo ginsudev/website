@@ -1,104 +1,64 @@
-import React, { useState, useEffect } from 'react'
+import { Fragment } from 'react'
 import { useParams } from 'react-router'
-import SectionContent from '../../Components/SectionContent'
 import ChangelogEntry from '../../Components/ChangelogEntry'
 import ClassicButton from '../../Components/ClassicButton'
-import type { PackageInfo } from '../../Model/packageInfo'
-
-const titleStyles: React.CSSProperties = {
-  fontSize: '1.5rem',
-  fontWeight: 'bold',
-  color: '#333'
-}
-
-const loadingStyles: React.CSSProperties = {
-  textAlign: 'center',
-  fontSize: '1.1rem',
-  color: '#666'
-}
-
-const errorStyles: React.CSSProperties = {
-  textAlign: 'center',
-  fontSize: '1.1rem',
-  color: '#8B0000',
-  background: 'linear-gradient(to bottom, #ffebee, #ffcdd2)',
-  borderRadius: '12px',
-  border: '1px solid #e57373'
-}
+import PageLayout from '../../Components/PageLayout'
+import SectionContent from '../../Components/SectionContent'
+import SectionHeader from '../../Components/SectionHeader'
+import { useDocumentTitle } from '../../Hooks/useDocumentTitle'
+import { usePackageInfo } from '../../Hooks/usePackageInfo'
+import { sortVersionsDesc } from '../../Utils/version'
 
 export default function VersionsPage() {
   const { id } = useParams<{ id: string }>()
-  const [packageInfo, setPackageInfo] = useState<PackageInfo | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const { packageInfo, loading, error } = usePackageInfo(id)
 
-  useEffect(() => {
-    const fetchPackageInfo = async () => {
-      if (!id) {
-        setError('Package ID not found')
-        setLoading(false)
-        return
-      }
-
-      try {
-        const response = await fetch(`/repo/packageInfo/${id}/info.json`)
-        if (!response.ok) {
-          throw new Error('Package not found')
-        }
-        const data = await response.json()
-        setPackageInfo(data)
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load package info')
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchPackageInfo()
-  }, [id])
+  useDocumentTitle(packageInfo ? `${packageInfo.name} Versions — APT Repo` : 'Versions — APT Repo')
 
   if (loading) {
     return (
-      <SectionContent>
-        <div style={loadingStyles}>Loading versions...</div>
-      </SectionContent>
+      <PageLayout title='Versions' backTo={id ? `/depiction/${id}` : '/repo'} backLabel='Back'>
+        <SectionContent>
+          <div className='ios-status-loading'>Loading versions...</div>
+        </SectionContent>
+      </PageLayout>
     )
   }
 
-  if (error) {
+  if (error || !packageInfo) {
     return (
-      <SectionContent>
-        <div style={errorStyles}>Error: {error}</div>
-      </SectionContent>
+      <PageLayout title='Not Found' backTo='/repo' backLabel='APT Repo'>
+        <SectionContent>
+          <div className='ios-status-error'>
+            <div>{error ?? 'Package not found'}</div>
+            <ClassicButton title='Back to APT Repo' to='/repo' variant='primary' />
+          </div>
+        </SectionContent>
+      </PageLayout>
     )
   }
 
-  if (!packageInfo) {
-    return (
-      <SectionContent>
-        <div style={errorStyles}>Package not found</div>
-      </SectionContent>
-    )
-  }
-
-  const sortedVersions = Object.entries(packageInfo.versions).sort((a, b) => (a > b ? -1 : 1))
+  const sortedVersions = sortVersionsDesc(packageInfo.versions)
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-      <ClassicButton title={`← Back to ${packageInfo.name}`} onClick={() => (window.location.href = `#/depiction/${id}`)} />
-      {sortedVersions.length && (
-        <>
-          <div style={titleStyles}>Version History</div>
-          <SectionContent>
-            {sortedVersions.map(([versionNumber, versionData], index) => (
-              <>
+    <PageLayout title='Version History' backTo={`/depiction/${packageInfo.id}`} backLabel={packageInfo.name}>
+      <section className='ios-section-group'>
+        <SectionHeader>
+          {packageInfo.name} ({sortedVersions.length} {sortedVersions.length === 1 ? 'version' : 'versions'})
+        </SectionHeader>
+        <SectionContent>
+          {sortedVersions.length > 0 ? (
+            sortedVersions.map(([versionNumber, versionData], index) => (
+              <Fragment key={versionNumber}>
                 <ChangelogEntry version={versionNumber} date={versionData.date} changes={versionData.changes} />
-                {index !== sortedVersions.length - 1 && <div style={{ height: '1px', background: '#ddd', margin: '0.5rem 0' }} />}
-              </>
-            ))}
-          </SectionContent>
-        </>
-      )}
-    </div>
+                {index !== sortedVersions.length - 1 && <div className='ios-divider' />}
+              </Fragment>
+            ))
+          ) : (
+            <p className='ios-changelog-empty'>No version history available.</p>
+          )}
+        </SectionContent>
+      </section>
+    </PageLayout>
   )
 }
