@@ -1,24 +1,31 @@
 {
   "id": "com.ginsu.lockapps",
   "name": "LockApps",
-  "subtitle": "Show all your favourite apps on the LS!",
-  "description": "LockApps replaces the camera page on the Lock Screen with an app drawer-like page, allowing you to open your favourite apps instead of being limited to just the Camera. Configure options in Settings.",
+  "subtitle": "Your favourite apps, one swipe away on the lock screen.",
+  "description": "Your favourite apps, one swipe away on the lock screen.\n\nFeatures:\n\n- Swipe left on the lock screen to reach your apps. They open after your passcode if you have one.\n- On iOS 15 to 17, the camera button becomes a button for your apps.\n- On iOS 18 and later, add the LockApps button to the lock screen, Control Center or the Action Button. It opens your apps from anywhere.\n- The camera is still there. Tap Open Camera, or swipe left once more.\n- Choose the number of apps in each row and how far down the grid starts.\n\nCompatibility:\n\n- iOS 15 and later.\n- Rootful and rootless jailbreaks.",
   "icon": "https://noahlittle.net/repo/packageInfo/com.ginsu.lockapps/icon.png",
   "author": "Ginsu",
   "maintainer": "Ginsu",
   "screenshots": [
-    "IMG_3359.PNG",
-    "IMG_3360.PNG",
-    "IMG_3362.PNG",
-    "IMG_3363.PNG",
-    "IMG_3364.PNG",
-    "IMG_3366.PNG"
+    "1_apps.png",
+    "2_lockscreen.png",
+    "3_settings.png"
   ],
   "versions": {
     "1.0.5": {
       "date": "2025-07-12T06:52:20.902Z",
       "changes": [
         "Initial release"
+      ]
+    },
+    "2.0.0": {
+      "date": "2027-01-01T01:44:51.144Z",
+      "changes": [
+        "Rewritten for iOS 15 and later, with rootless support",
+        "Your apps are now their own page, and the camera is one swipe further along",
+        "On iOS 18 and later, add the LockApps button to the lock screen, Control Center or the Action Button, using ActionSupport",
+        "Apps you have uninstalled are no longer shown",
+        "Settings from version 1 are kept"
       ]
     }
   }
