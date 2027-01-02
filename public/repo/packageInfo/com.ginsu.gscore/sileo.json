@@ -34,7 +34,7 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "2.0.7",
+          "text": "2.0.8",
           "title": "Version"
         },
         {
@@ -494,6 +494,31 @@
         {
           "useSpacing": true,
           "markdown": "Fix respring buttons crashing Settings instead of respringing",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 12
+        },
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "alignment": 0,
+              "useBoldText": true,
+              "title": "2.0.8",
+              "class": "DepictionSubheaderView"
+            },
+            {
+              "title": "02/01/2027",
+              "alignment": 2,
+              "class": "DepictionSubheaderView"
+            }
+          ]
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Fix Dodo and DualClock's settings not being read on rootless",
           "class": "DepictionMarkdownView"
         },
         {

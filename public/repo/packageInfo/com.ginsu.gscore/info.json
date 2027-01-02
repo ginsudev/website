@@ -110,6 +110,12 @@
       "changes": [
         "Fix respring buttons crashing Settings instead of respringing"
       ]
+    },
+    "2.0.8": {
+      "date": "2027-01-02T03:09:25.337Z",
+      "changes": [
+        "Fix Dodo and DualClock's settings not being read on rootless"
+      ]
     }
   }
 }
