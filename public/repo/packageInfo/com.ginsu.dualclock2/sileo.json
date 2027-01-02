@@ -16,34 +16,29 @@
           "text": "Click here to buy me a coffee :)"
         },
         {
-          "itemSize": "{160, 346}",
+          "itemSize": "{160, 348}",
           "class": "DepictionScreenshotsView",
           "itemCornerRadius": 6,
           "screenshots": [
             {
-              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.dualclock2/screenshots/IMG_0128.PNG",
-              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.dualclock2/screenshots/IMG_0128.PNG",
+              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.dualclock2/screenshots/1_default.png",
+              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.dualclock2/screenshots/1_default.png",
               "accessibilityText": "Screenshot"
             },
             {
-              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.dualclock2/screenshots/IMG_3339.PNG",
-              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.dualclock2/screenshots/IMG_3339.PNG",
+              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.dualclock2/screenshots/2_seconds.png",
+              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.dualclock2/screenshots/2_seconds.png",
               "accessibilityText": "Screenshot"
             },
             {
-              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.dualclock2/screenshots/IMG_3340.PNG",
-              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.dualclock2/screenshots/IMG_3340.PNG",
-              "accessibilityText": "Screenshot"
-            },
-            {
-              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.dualclock2/screenshots/IMG_3341.PNG",
-              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.dualclock2/screenshots/IMG_3341.PNG",
+              "fullSizeURL": "https://noahlittle.net/repo/packageInfo/com.ginsu.dualclock2/screenshots/3_colors.png",
+              "url": "https://noahlittle.net/repo/packageInfo/com.ginsu.dualclock2/screenshots/3_colors.png",
               "accessibilityText": "Screenshot"
             }
           ]
         },
         {
-          "markdown": "Two time zones on the Lock Screen and in the status bar.\\n\\nDualClock 2 is the successor to DualClock, re-written in Swift, bugs fixed and more intelligence. DualClock 2 allows users to show up to two different time zones on the Lock Screen and in the status bar. Supports iPad and iPhone.\\n\\nSupports iOS 14+",
+          "markdown": "Two time zones on the Lock Screen, for iOS 15 and later.\n\nFeatures:\n\n- Each clock has its own time zone, language, name and colors. Widgets and notifications move to make room.\n- Show a date for each clock, or keep the system's date above both.\n- Add a seconds ring between the clocks.\n- Use 12 or 24 hours, write your own time and date formats, and choose from four fonts.\n- Keeps time on the Always-On display, without seconds.\n- Show both times in the status bar too.\n- Works with the depth effect, or keep the clocks in front of the wallpaper (iOS 16 and later).\n\nWith Dodo turned on, Dodo draws the Lock Screen clocks instead.\n\nCompatibility:\n\n- iOS 15 and later.\n- iPhone and iPad.\n- Rootful and rootless jailbreaks.",
           "class": "DepictionMarkdownView"
         },
         {
@@ -55,7 +50,7 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "2.0.2",
+          "text": "3.0.0",
           "title": "Version"
         },
         {
@@ -220,6 +215,66 @@
         {
           "useSpacing": true,
           "markdown": "",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 12
+        },
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "alignment": 0,
+              "useBoldText": true,
+              "title": "3.0.0",
+              "class": "DepictionSubheaderView"
+            },
+            {
+              "title": "02/01/2027",
+              "alignment": 2,
+              "class": "DepictionSubheaderView"
+            }
+          ]
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Rewritten for iOS 15 and later, including iOS 17, 18, 26 and 27",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Orion is no longer needed",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Widgets and notifications now move to make room for the clocks",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Add a setting to keep the clocks in front of the wallpaper",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Fix custom time formats not working",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Fix a crash in settings with time zones like GMT",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Settings from version 2 are kept when upgrading",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Drop iOS 14 support, iOS 15 or later is now required",
           "class": "DepictionMarkdownView"
         },
         {
