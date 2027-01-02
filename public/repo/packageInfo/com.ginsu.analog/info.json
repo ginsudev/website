@@ -50,6 +50,12 @@
         "Other settings from version 2 are kept when upgrading",
         "Drop iOS 14 support, iOS 15 or later is now required"
       ]
+    },
+    "3.0.1": {
+      "date": "2027-01-02T02:54:31.456Z",
+      "changes": [
+        "Fix the clock losing its colors when an iPad rotates or the wallpaper's colors change"
+      ]
     }
   }
 }

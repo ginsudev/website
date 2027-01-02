@@ -50,7 +50,7 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "3.0.0",
+          "text": "3.0.1",
           "title": "Version"
         },
         {
@@ -240,6 +240,31 @@
         {
           "useSpacing": true,
           "markdown": "Drop iOS 14 support, iOS 15 or later is now required",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 12
+        },
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "alignment": 0,
+              "useBoldText": true,
+              "title": "3.0.1",
+              "class": "DepictionSubheaderView"
+            },
+            {
+              "title": "02/01/2027",
+              "alignment": 2,
+              "class": "DepictionSubheaderView"
+            }
+          ]
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Fix the clock losing its colors when an iPad rotates or the wallpaper's colors change",
           "class": "DepictionMarkdownView"
         },
         {
