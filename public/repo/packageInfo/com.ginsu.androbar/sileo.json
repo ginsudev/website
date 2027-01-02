@@ -50,7 +50,7 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "4.1.0",
+          "text": "4.1.1",
           "title": "Version"
         },
         {
@@ -185,6 +185,51 @@
         {
           "useSpacing": true,
           "markdown": "Last app style: switches to the last app you used, without going back inside apps. Also works from the Home Screen",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 12
+        },
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "alignment": 0,
+              "useBoldText": true,
+              "title": "4.1.1",
+              "class": "DepictionSubheaderView"
+            },
+            {
+              "title": "02/01/2027",
+              "alignment": 2,
+              "class": "DepictionSubheaderView"
+            }
+          ]
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Fix a black screen or respring loop on iOS 15",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Fix the Back button crashing on iOS 15",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Fix blank cards in the app switcher on iOS 15",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Fix the \"Open app library\" action on iOS 15",
+          "class": "DepictionMarkdownView"
+        },
+        {
+          "useSpacing": true,
+          "markdown": "Fix a line across the blurred background of the app switcher",
           "class": "DepictionMarkdownView"
         },
         {

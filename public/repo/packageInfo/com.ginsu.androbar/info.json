@@ -37,6 +37,16 @@
         "Hybrid style: goes back a step in the app, then to the last app you used. Also works from the Home Screen",
         "Last app style: switches to the last app you used, without going back inside apps. Also works from the Home Screen"
       ]
+    },
+    "4.1.1": {
+      "date": "2027-01-02T00:14:35.000Z",
+      "changes": [
+        "Fix a black screen or respring loop on iOS 15",
+        "Fix the Back button crashing on iOS 15",
+        "Fix blank cards in the app switcher on iOS 15",
+        "Fix the \"Open app library\" action on iOS 15",
+        "Fix a line across the blurred background of the app switcher"
+      ]
     }
   }
 }
